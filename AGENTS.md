@@ -19,4 +19,4 @@ Codex and other AI coding assistants: read [CLAUDE.md](CLAUDE.md) and
 [CONVENTIONS.md](CONVENTIONS.md) in this directory for all agent guidance,
 workspace conventions, and workflow. For Codex-specific and
 documentation-governance rules, also read [CODEX.md](CODEX.md) and
-[AGENTIC-DOCS.md](AGENTIC-DOCS.md).
+[AGENT-PRACTICE-DOCS.md](AGENT-PRACTICE-DOCS.md).

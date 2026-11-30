@@ -63,4 +63,4 @@ Thumbs.db
 .worktrees/**/.venv
 .worktrees/**/frontend/node_modules
 /.docgraph/
-/.agentic-docs/
+/.agent-practice-docs/

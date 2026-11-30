@@ -96,7 +96,7 @@ The single [lint deviations catalogue](../conventions/lint-deviations.md) record
 ## Quality and packaging boundaries
 
 `just ci` runs locked setup, pre-commit, Python static checks and tests,
-frontend typecheck, tests, format and lint checks, knip, and strict agentic-docs.
+frontend typecheck, tests, format and lint checks, knip, and strict agent-practice-docs.
 It deliberately skips frontend build, browser e2e, and wheel packaging.
 `ci-full` and `ci-slow` retain those release checks.
 
