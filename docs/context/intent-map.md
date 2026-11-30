@@ -83,7 +83,7 @@ Standing open work lives only in [docs/roadmap.md](../roadmap.md).
 
 ## Legacy-unverified sweep
 
-- `AGENTS.md`, `CLAUDE.md`, `CODEX.md`, `CONVENTIONS.md`, `DOCGRAPH.md`,
+- `AGENTS.md`, `CLAUDE.md`, `CODEX.md`, `CONVENTIONS.md`, `AGENTIC-DOCS.md`,
   `README.md`, `DEVELOPMENT.md`, and `docs/process/writing-style.md`: still
   active; rechecked against current commands, configuration, and repository
   structure on 2026-11-07. The documentation check did not run application tests.

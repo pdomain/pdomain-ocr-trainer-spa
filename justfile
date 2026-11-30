@@ -399,7 +399,7 @@ ci:
 _task-ci: setup pre-commit-check lint-check typecheck test _task-frontend-typecheck _task-frontend-test _task-frontend-format-check _task-frontend-lint-check _task-frontend-knip
     #!/usr/bin/env bash
     set -euo pipefail
-    docgraph check --strict
+    agentic-docs check --strict
 
 ci-full:
     #!/usr/bin/env bash

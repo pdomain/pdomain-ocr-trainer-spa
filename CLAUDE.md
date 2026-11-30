@@ -38,7 +38,7 @@ Agent guidance for the `pdomain-ocr-trainer-spa` repo.
 The repository-backed local workflow is defined by the `local-*` just recipes
 above and their scripts under `scripts/`. See [DEVELOPMENT.md](DEVELOPMENT.md)
 for setup and runtime guidance, [CONVENTIONS.md](CONVENTIONS.md) for coding
-rules, and [DOCGRAPH.md](DOCGRAPH.md) for documentation governance.
+rules, and [AGENTIC-DOCS.md](AGENTIC-DOCS.md) for documentation governance.
 
 <!-- workspace-process:start -->
 

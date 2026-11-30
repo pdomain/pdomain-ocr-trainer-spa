@@ -36,7 +36,7 @@ The original implementation used the pattern from
 
 Current dependency floors are Python 3.13, FastAPI 0.141, and
 `pdomain-ops>=0.12.2`. The frontend uses React 19, TypeScript, and Vitest.
-Documentation uses docgraph. The old 0.11.1 FastAPI constraint no longer blocks
+Documentation uses agentic-docs. The old 0.11.1 FastAPI constraint no longer blocks
 this repository; `pyproject.toml` records that 0.11.2 loosened the pins.
 
 ## Global Constraints
@@ -45,7 +45,7 @@ this repository; `pyproject.toml` records that 0.11.2 loosened the pins.
   NewRunPage to the device preference until string-to-index and CPU semantics
   are decided. The former dependency pin restriction is obsolete.
 - TDD: failing test first for code tasks. `AI=1 just ci` before each commit. Never bare pytest. Worktree isolation. Conventional commits. Nothing pushed.
-- After spec edits: docgraph reindex + check same-turn.
+- After spec edits: agentic-docs reindex + check same-turn.
 
 ## Verified outcomes
 
@@ -93,7 +93,7 @@ Suite panel persists a device STRING; `CreateRunRequest.device` (`api/runs.py:56
 
 ## Task 5 — Correct stale specs 03/13 + stop under-testing /publish
 
-`specs/13-driver-contract.md:49` documents `/settings` as a stable page (doesn't exist); `specs/03-frontend.md:88,133` list SettingsPage.tsx + route (don't exist); `tests/e2e/test_driver_contract.py:82` waives `/publish` and `/settings` as "not built" but `/publish` IS built. Remove the `/settings` spec rows, note settings are dock-only, flag the wider 03 route-table drift for follow-up, and set `_DEFERRED_URLS = set()` (both waivers stale — the guard at ~line 364 requires deferred URLs to appear in the spec, so `/settings` must leave both). Reindex docgraph + check. Commit: `docs: fix stale /settings + /publish waivers`.
+`specs/13-driver-contract.md:49` documents `/settings` as a stable page (doesn't exist); `specs/03-frontend.md:88,133` list SettingsPage.tsx + route (don't exist); `tests/e2e/test_driver_contract.py:82` waives `/publish` and `/settings` as "not built" but `/publish` IS built. Remove the `/settings` spec rows, note settings are dock-only, flag the wider 03 route-table drift for follow-up, and set `_DEFERRED_URLS = set()` (both waivers stale — the guard at ~line 364 requires deferred URLs to appear in the spec, so `/settings` must leave both). Reindex agentic-docs + check. Commit: `docs: fix stale /settings + /publish waivers`.
 
 ## Task 6 — Record pin deferral (comment only)
 

@@ -99,6 +99,7 @@ packages = ["src/pdomain_ocr_trainer_spa"]
 exclude = [
     "/.git",
     "/.docgraph",
+    "/.agentic-docs",
     "/.superpowers",
     "/.claude",
     "/.worktrees",
