@@ -6,8 +6,8 @@
 // banner is shown and on page-visibility-change.
 
 import { useCallback, useEffect, useState } from "react";
-import type { Banner } from "../api/banners";
-import { fetchBanners } from "../api/banners";
+import type { Banner } from "../api";
+import { fetchBanners } from "../api";
 
 const DISMISS_STORAGE_KEY = "pdomain-trainer-dismissed-banners";
 const REFRESH_INTERVAL_MS = 60_000;

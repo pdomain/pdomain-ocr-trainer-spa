@@ -2,8 +2,8 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge, Button, Card } from "@pdomain/pdomain-ui/primitives";
-import { fetchModels, deleteModel } from "../api/models";
-import type { ModelListItem } from "../api/models";
+import { fetchModels, deleteModel } from "../api";
+import type { ModelListItem } from "../api";
 
 export function ModelsPage(): React.JSX.Element {
   const [models, setModels] = useState<ModelListItem[]>([]);

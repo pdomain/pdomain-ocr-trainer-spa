@@ -3,12 +3,12 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
-import { fetchProfiles } from "../api/profiles";
-import type { Profile } from "../api/profiles";
-import { fetchModels } from "../api/models";
-import type { ModelListItem } from "../api/models";
-import { submitEval } from "../api/eval";
-import { ApiError } from "../api/profiles";
+import { fetchProfiles } from "../api";
+import type { Profile } from "../api";
+import { fetchModels } from "../api";
+import type { ModelListItem } from "../api";
+import { submitEval } from "../api";
+import { ApiError } from "../api";
 
 const TASKS = ["detection", "recognition"] as const;
 

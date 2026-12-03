@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { BannerStack } from "./BannerStack";
-import type { Banner } from "../api/banners";
+import type { Banner } from "../api";
 
 afterEach(() => {
   sessionStorage.clear();

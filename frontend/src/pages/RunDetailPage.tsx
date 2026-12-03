@@ -4,10 +4,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Badge, Button, Card } from "@pdomain/pdomain-ui/primitives";
-import { cancelRun, fetchRun, fetchRunProgress } from "../api/runs";
-import type { Run } from "../api/runs";
-import { subscribeToJob } from "../api/jobs";
-import type { JobEvent } from "../api/jobs";
+import { cancelRun, fetchRun, fetchRunProgress } from "../api";
+import type { Run } from "../api";
+import { subscribeToJob } from "../api";
+import type { JobEvent } from "../api";
 import { LogViewer } from "../components/LogViewer";
 import { LossChart } from "../components/LossChart";
 import type { MetricPoint } from "../components/LossChart";

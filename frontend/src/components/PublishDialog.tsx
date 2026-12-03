@@ -3,11 +3,8 @@
 
 import { useState } from "react";
 import { Button } from "@pdomain/pdomain-ui/primitives";
-import type {
-  PublishDatasetPayload,
-  PublishModelPayload,
-} from "../api/publish";
-import { publishDataset, publishModel } from "../api/publish";
+import type { PublishDatasetPayload, PublishModelPayload } from "../api";
+import { publishDataset, publishModel } from "../api";
 
 type PublishMode = "dataset" | "model";
 

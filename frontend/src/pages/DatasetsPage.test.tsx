@@ -8,7 +8,7 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { DatasetsPage } from "./DatasetsPage";
 import { useDatasetsStore } from "../stores/datasetsStore";
-import type { KanbanView } from "../api/datasets";
+import type { KanbanView } from "../api";
 
 function jsonResponse(
   status: number,

@@ -6,7 +6,7 @@ import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { RunArgsEditor } from "./RunArgsEditor";
 import { fieldSpecForTask } from "./runArgsEditorConfig";
-import type { TrainingArgs } from "../api/profiles";
+import type { TrainingArgs } from "../api";
 
 function Harness({
   task,

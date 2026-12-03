@@ -1,8 +1,8 @@
 // Coverage smoke test for the error-message map (spec 11 §2.1).
 
 import { describe, expect, it } from "vitest";
-import { ERROR_CODES } from "../api/errors";
-import type { ErrorEnvelope } from "../api/errors";
+import { ERROR_CODES } from "../api";
+import type { ErrorEnvelope } from "../api";
 import {
   errorMessages,
   toastFromError,

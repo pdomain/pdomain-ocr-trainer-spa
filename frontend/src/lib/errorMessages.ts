@@ -6,8 +6,8 @@
 // (`errorMessages.test.ts`) asserts every code in `api/errors.ts`
 // `ERROR_CODES` has an entry here — drift fails CI.
 
-import type { ErrorEnvelope } from "../api/errors";
-import { ERROR_CODES } from "../api/errors";
+import type { ErrorEnvelope } from "../api";
+import { ERROR_CODES } from "../api";
 import type { Toast } from "./toast";
 
 /** Builds a Toast from an ErrorEnvelope for one specific error code. */

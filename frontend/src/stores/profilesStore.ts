@@ -11,7 +11,7 @@ import {
   type CreateProfilePayload,
   type Profile,
   type UpdateProfilePayload,
-} from "../api/profiles";
+} from "../api";
 
 export interface ProfilesState {
   profiles: Profile[];

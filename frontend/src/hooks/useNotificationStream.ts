@@ -8,9 +8,9 @@
 // from the sonner runtime (and unit-testable).
 
 import { useEffect, useRef } from "react";
-import type { JobEvent, JobState } from "../api/jobs";
-import { subscribeToJob } from "../api/jobs";
-import type { EventSourceFactory } from "../api/jobs";
+import type { JobEvent, JobState } from "../api";
+import { subscribeToJob } from "../api";
+import type { EventSourceFactory } from "../api";
 import type { Toast } from "../lib/toast";
 
 /** Describes a watched job — id plus enough run metadata for toast text. */

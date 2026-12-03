@@ -8,9 +8,9 @@ import {
   regenerateSidecar,
   renameModel,
   deleteModel,
-} from "../api/models";
-import type { ModelListItem } from "../api/models";
-import { ApiError } from "../api/profiles";
+} from "../api";
+import type { ModelListItem } from "../api";
+import { ApiError } from "../api";
 
 export function ModelDetailPage(): React.JSX.Element {
   const { name = "" } = useParams<{ name: string }>();

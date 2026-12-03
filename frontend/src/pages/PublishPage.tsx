@@ -3,10 +3,10 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@pdomain/pdomain-ui/primitives";
-import { fetchModels } from "../api/models";
-import type { ModelListItem } from "../api/models";
-import { fetchProfiles } from "../api/profiles";
-import type { Profile } from "../api/profiles";
+import { fetchModels } from "../api";
+import type { ModelListItem } from "../api";
+import { fetchProfiles } from "../api";
+import type { Profile } from "../api";
 import { PublishDialog } from "../components/PublishDialog";
 
 type PublishTarget =

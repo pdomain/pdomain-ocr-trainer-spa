@@ -11,7 +11,7 @@ import {
   type ApplyError,
   type KanbanColumnId,
   type KanbanView,
-} from "../api/datasets";
+} from "../api";
 
 /** The committed column id of a chip key, or undefined when the key is unknown. */
 export function committedColumnOf(

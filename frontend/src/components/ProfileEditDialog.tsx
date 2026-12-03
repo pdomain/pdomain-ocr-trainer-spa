@@ -11,7 +11,7 @@ import {
   type Profile,
   type Typeface,
   type UpdateProfilePayload,
-} from "../api/profiles";
+} from "../api";
 
 const LANGUAGE_HINTS = ["en", "ga", "fr", "de", "la", "el", "es", "it"];
 

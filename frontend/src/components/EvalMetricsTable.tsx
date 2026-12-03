@@ -6,7 +6,7 @@
 // drop-in-replaceable once pdomain-ui ships one.
 
 import React from "react";
-import type { EvalMetrics, EvalSlice } from "../api/eval";
+import type { EvalMetrics, EvalSlice } from "../api";
 
 interface Props {
   overall: EvalMetrics;

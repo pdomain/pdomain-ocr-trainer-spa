@@ -2,7 +2,7 @@
 
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { createDatasetsStore, committedColumnOf } from "./datasetsStore";
-import type { KanbanView } from "../api/datasets";
+import type { KanbanView } from "../api";
 
 function jsonResponse(
   status: number,

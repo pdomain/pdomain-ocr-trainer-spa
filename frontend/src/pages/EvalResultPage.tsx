@@ -4,8 +4,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
-import { fetchEvalResult } from "../api/eval";
-import type { EvalResult } from "../api/eval";
+import { fetchEvalResult } from "../api";
+import type { EvalResult } from "../api";
 import { EvalMetricsTable } from "../components/EvalMetricsTable";
 
 export function EvalResultPage(): React.JSX.Element {

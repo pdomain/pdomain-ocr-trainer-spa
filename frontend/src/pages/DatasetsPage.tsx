@@ -12,7 +12,7 @@ import type {
   KanbanItemDef,
 } from "../components/kanban/KanbanBoard";
 import { useDatasetsStore } from "../stores/datasetsStore";
-import type { KanbanColumnId, KanbanPageChip } from "../api/datasets";
+import type { KanbanColumnId, KanbanPageChip } from "../api";
 
 const COLUMNS: KanbanColumnDef[] = [
   { id: "unassigned", label: "Unassigned" },

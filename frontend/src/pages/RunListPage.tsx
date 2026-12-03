@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Badge, Button, Card } from "@pdomain/pdomain-ui/primitives";
 import type { BadgeVariant } from "@pdomain/pdomain-ui/primitives";
-import { fetchRuns } from "../api/runs";
-import type { Run, RunStatus } from "../api/runs";
+import { fetchRuns } from "../api";
+import type { Run, RunStatus } from "../api";
 
 // pdomain-ui Badge exposes only default | primary | danger — map run statuses
 // onto that palette. The status text itself stays the precise signal

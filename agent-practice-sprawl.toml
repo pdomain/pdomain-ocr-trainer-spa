@@ -356,62 +356,12 @@ reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
 
 [[exception]]
-edge = "frontend.components -> frontend.api : frontend/src/api/banners.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.components -> frontend.api : frontend/src/api/profiles.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.components -> frontend.api : frontend/src/api/publish.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
 edge = "frontend.components -> frontend.lib : frontend/src/lib/hotkeyRegistry.ts"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
 
 [[exception]]
 edge = "frontend.components -> frontend.lib : frontend/src/lib/toast.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.hooks -> frontend.api : frontend/src/api/jobs.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.lib -> frontend.api : frontend/src/api/errors.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.api : frontend/src/api/eval.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.api : frontend/src/api/jobs.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.api : frontend/src/api/models.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.api : frontend/src/api/profiles.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.api : frontend/src/api/runs.ts"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
 
@@ -457,15 +407,5 @@ since = 2026-12-02
 
 [[exception]]
 edge = "frontend.pages -> frontend.stores : frontend/src/stores/profilesStore.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.stores -> frontend.api : frontend/src/api/datasets.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.stores -> frontend.api : frontend/src/api/profiles.ts"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02

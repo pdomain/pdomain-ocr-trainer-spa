@@ -14,7 +14,7 @@ import {
   fetchTrainingDefaultsOrSeed,
   putTrainingDefaults,
   type TrainingArgs,
-} from "../api/profiles";
+} from "../api";
 import { RunArgsEditor } from "../components/RunArgsEditor";
 
 type Tab = "datasets" | "runs" | "models" | "defaults";

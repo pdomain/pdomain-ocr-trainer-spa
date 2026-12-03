@@ -11,7 +11,7 @@
 
 import { useState } from "react";
 import { Input } from "@pdomain/pdomain-ui/primitives";
-import type { TrainingArgs } from "../api/profiles";
+import type { TrainingArgs } from "../api";
 import { fieldSpecForTask } from "./runArgsEditorConfig";
 
 // A comma-separated string-list field. Keeps the raw text in local state so

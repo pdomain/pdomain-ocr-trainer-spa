@@ -8,10 +8,10 @@ import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
 import { RunArgsEditor } from "../components/RunArgsEditor";
-import { fetchProfiles, fetchTrainingDefaultsOrSeed } from "../api/profiles";
-import type { Profile, TrainingArgs } from "../api/profiles";
-import { createRun } from "../api/runs";
-import { ApiError } from "../api/profiles";
+import { fetchProfiles, fetchTrainingDefaultsOrSeed } from "../api";
+import type { Profile, TrainingArgs } from "../api";
+import { createRun } from "../api";
+import { ApiError } from "../api";
 
 const TASKS = ["detection", "recognition", "typeface-classification"] as const;
 
