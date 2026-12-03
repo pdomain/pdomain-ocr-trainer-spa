@@ -1,0 +1,223 @@
+[growth]
+mode = "observe"
+dup_min_lines = 8
+source = ["**/*.c", "**/*.cc", "**/*.cjs", "**/*.cpp", "**/*.cts", "**/*.go", "**/*.h", "**/*.hpp", "**/*.java", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.mts", "**/*.py", "**/*.rb", "**/*.rs", "**/*.sh", "**/*.ts", "**/*.tsx"]
+tests = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+generated = ["docs/**/templates/**"]
+vendor = []
+
+[hygiene]
+require_files = ["AGENTS.md"]
+pytest_timeout = true
+max_unpushed_commits = 30
+
+[[module]]
+name = "tests"
+paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
+budget_lines = 2405
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+
+[[module]]
+name = "tests.frontend"
+paths = []
+tests = ["frontend/src/hooks/**", "frontend/src/lib/**", "frontend/src/pages/**", "frontend/src/shell/**", "frontend/src/stores/**", "frontend/src/App.test.tsx", "frontend/src/components/BannerStack.test.tsx", "frontend/src/components/HotkeyHelpDialog.test.tsx", "frontend/src/components/LogViewer.test.tsx", "frontend/src/components/LossChart.test.tsx", "frontend/src/components/ProfileEditDialog.test.tsx", "frontend/src/components/PublishDialog.test.tsx", "frontend/src/components/RunArgsEditor.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
+budget_lines = 3549
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the frontend module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa"
+paths = []
+tests = ["tests/unit/test_settings.py"]
+budget_lines = 12
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.adapters"
+paths = []
+tests = ["tests/unit/adapters/**"]
+budget_lines = 260
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.adapters module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.api"
+paths = []
+tests = ["tests/integration/api/**", "tests/unit/api/**", "tests/test_ui_prefs.py"]
+budget_lines = 1524
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.api module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.core"
+paths = []
+tests = ["tests/unit/test_app_state.py"]
+budget_lines = 29
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.core module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.domain"
+paths = []
+tests = ["tests/unit/domain/**"]
+budget_lines = 1752
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.domain module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.middleware"
+paths = []
+tests = ["tests/unit/middleware/**"]
+budget_lines = 44
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.middleware module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.training"
+paths = []
+tests = ["tests/unit/training/**"]
+budget_lines = 262
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.training module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.worker"
+paths = []
+tests = ["tests/unit/worker/**"]
+budget_lines = 266
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the pdomain_ocr_trainer_spa.worker module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.scripts"
+paths = []
+tests = ["tests/test_git_master_sources.py"]
+budget_lines = 43
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+owns = "Tests the scripts module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "build_hooks"
+paths = ["build_hooks/**"]
+budget_lines = 50
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = []
+consumers = []
+
+[[module]]
+name = "frontend"
+paths = ["frontend/**"]
+budget_lines = 6370
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = ["ui"]
+consumers = []
+
+[[module]]
+name = "scripts"
+paths = ["scripts/**"]
+budget_lines = 927
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = []
+consumers = []
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.adapters"
+paths = ["src/pdomain_ocr_trainer_spa/adapters/**"]
+budget_lines = 819
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = ["network"]
+consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.api"
+paths = ["src/pdomain_ocr_trainer_spa/api/**"]
+budget_lines = 1251
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = ["network"]
+consumers = ["pdomain_ocr_trainer_spa"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.core"
+paths = ["src/pdomain_ocr_trainer_spa/core/**"]
+budget_lines = 375
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = ["network"]
+consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.middleware", "pdomain_ocr_trainer_spa.training", "pdomain_ocr_trainer_spa.worker"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.domain"
+paths = ["src/pdomain_ocr_trainer_spa/domain/**"]
+budget_lines = 2429
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = []
+consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.middleware"
+paths = ["src/pdomain_ocr_trainer_spa/middleware/**"]
+budget_lines = 56
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = ["network"]
+consumers = ["pdomain_ocr_trainer_spa"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.training"
+paths = ["src/pdomain_ocr_trainer_spa/training/**"]
+budget_lines = 395
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = []
+consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.worker"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.worker"
+paths = ["src/pdomain_ocr_trainer_spa/worker/**"]
+budget_lines = 380
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = []
+consumers = []
+
+[[module]]
+name = "pdomain_ocr_trainer_spa"
+paths = ["src/pdomain_ocr_trainer_spa/**", "src/**"]
+budget_lines = 374
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+owns = ""
+capabilities = ["network"]
+consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.training"]
+
+[[module]]
+name = "unassigned"
+paths = []
+budget_lines = 28
+reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
