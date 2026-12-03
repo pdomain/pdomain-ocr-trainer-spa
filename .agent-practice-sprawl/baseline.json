@@ -235,7 +235,223 @@
         "value": 1
       }
     },
-    "exceptions": {},
+    "exceptions": {
+      "frontend -> frontend.components : frontend/src/components/AppToaster.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.components : frontend/src/components/BannerStack.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.lib : frontend/src/lib/appEnv.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/DatasetsPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/EvalFormPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/EvalResultPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/ModelDetailPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/ModelsPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/NewRunPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/ProfileDetailPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/ProfilesPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/PublishPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/RunDetailPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/RunListPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.pages : frontend/src/pages/TypefaceKanbanPage.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.shell : frontend/src/shell/TrainerHeader.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.shell : frontend/src/shell/TrainerRail.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.shell : frontend/src/shell/trainerSettingsPanels.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.shell : frontend/src/shell/useTrainerJobs.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend -> frontend.shell : frontend/src/shell/useTrainerShortcuts.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.components -> frontend.api : frontend/src/api/banners.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.components -> frontend.api : frontend/src/api/profiles.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.components -> frontend.api : frontend/src/api/publish.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.components -> frontend.lib : frontend/src/lib/hotkeyRegistry.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.components -> frontend.lib : frontend/src/lib/toast.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.hooks -> frontend.api : frontend/src/api/jobs.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.lib -> frontend.api : frontend/src/api/errors.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.api : frontend/src/api/eval.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.api : frontend/src/api/jobs.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.api : frontend/src/api/models.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.api : frontend/src/api/profiles.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.api : frontend/src/api/runs.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/EvalMetricsTable.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/LogViewer.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/LossChart.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/ProfileEditDialog.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/PublishDialog.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/RunArgsEditor.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.components : frontend/src/components/kanban/KanbanBoard.tsx": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.stores : frontend/src/stores/datasetsStore.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.pages -> frontend.stores : frontend/src/stores/profilesStore.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.stores -> frontend.api : frontend/src/api/datasets.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      },
+      "frontend.stores -> frontend.api : frontend/src/api/profiles.ts": {
+        "accepted": "2026-12-02",
+        "reason": "Owner decision 2026-12-02: accept frontend split crossings as dated exceptions until the module-boundary redesign",
+        "value": 1
+      }
+    },
     "fork-or-upstream": {},
     "functions": {
       "frontend/src/pages/ProfileDetailPage.tsx::ProfileDetailPage": {
