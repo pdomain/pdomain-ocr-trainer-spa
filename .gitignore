@@ -52,7 +52,8 @@ Thumbs.db
 .cache/
 
 # Claude Code session state (per-machine)
-.claude/
+.claude/*
+!.claude/settings.json
 
 # ship-issue bot temp cache
 .ship-issue-tmp/
@@ -64,3 +65,4 @@ Thumbs.db
 .worktrees/**/frontend/node_modules
 /.docgraph/
 /.agent-practice-docs/
+.env.just

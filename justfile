@@ -1,5 +1,7 @@
 set shell := ["bash", "-eu", "-o", "pipefail", "-c"]
 set positional-arguments
+# Machine-local settings, such as BUILD_SCRATCH_ROOT. Git ignores this file.
+set dotenv-filename := ".env.just"
 
 # Copy this wrapper and install-hooks with the shell setting to sibling justfiles.
 [private]
@@ -175,14 +177,16 @@ pre-commit-check:
     if [[ -n "${AI:-}" ]]; then exec just --quiet _ai pre-commit-check; fi
     uv run pre-commit run --all-files
 
-test:
+# agent-practice-builds: pytest
+[doc("Run pytest in parallel, without e2e. Pass options or paths, such as -k 'one or two'.")]
+test *args:
     #!/usr/bin/env bash
     set -euo pipefail
-    if [[ -n "${AI:-}" ]]; then exec just --quiet _ai test; fi
+    if [[ -n "${AI:-}" ]]; then exec just --quiet _ai test "$@"; fi
     # Isolate shared-path discovery from the owner's suite registry.
     suite_data="$(mktemp -d)"
     trap 'rm -rf "$suite_data"' EXIT
-    PD_SUITE_DATA_DIR="$suite_data" uv run pytest tests/ -v -n auto --ignore=tests/e2e
+    PD_SUITE_DATA_DIR="$suite_data" scripts/with-build-scratch uv run pytest tests/ -v -n auto --ignore=tests/e2e "$@"
 
 test-slow:
     #!/usr/bin/env bash
@@ -377,10 +381,12 @@ doctor:
     uv run python -c "import torch; print('CUDA:', torch.cuda.is_available(), '| MPS:', getattr(torch.backends, 'mps', None) and torch.backends.mps.is_available())" 2>/dev/null || echo "torch: not installed (expected — worker subprocess only)"
     HF_TOKEN=~/.huggingface/token; [ -f "$HF_TOKEN" ] && echo "HF token: found" || echo "HF token: not found"
 
+# Remove caches, dist/, frontend/dist/, the static bundle, and this project's finished test runs under BUILD_SCRATCH_ROOT. Runs still in use stay.
 clean:
     #!/usr/bin/env bash
     set -euo pipefail
     if [[ -n "${AI:-}" ]]; then exec just --quiet _ai clean; fi
+    scripts/clean-build-scratch pdomain-ocr-trainer-spa
     find . -type d -name "__pycache__" -exec rm -rf {} + 2>/dev/null || true
     find . -type d -name ".pytest_cache" -exec rm -rf {} + 2>/dev/null || true
     find . -type d -name "*.egg-info" -exec rm -rf {} + 2>/dev/null || true
@@ -396,10 +402,30 @@ ci:
     just --quiet _task-ci
 
 [private]
-_task-ci: setup pre-commit-check lint-check typecheck test _task-frontend-typecheck _task-frontend-test _task-frontend-format-check _task-frontend-lint-check _task-frontend-knip
+_task-ci: setup pre-commit-check lint-check typecheck test _task-frontend-typecheck _task-frontend-test _task-frontend-format-check _task-frontend-lint-check _task-frontend-knip docs
     #!/usr/bin/env bash
     set -euo pipefail
+    just --quiet agent-practice-sprawl --strict
+
+# Same full gate as ci.
+check:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -n "${AI:-}" ]]; then exec just --quiet _ai check; fi
+    just --quiet ci
+
+# Check indexed documentation with Agent Practice Docs.
+docs:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    if [[ -n "${AI:-}" ]]; then exec just --quiet _ai docs; fi
     agent-practice-docs check --strict
+
+# Compare the code with the Agent Practice Sprawl baseline. Pass check options, such as --format json.
+agent-practice-sprawl *ARGS:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    exec agent-practice-sprawl check --no-update "$@"
 
 ci-full:
     #!/usr/bin/env bash
