@@ -13,25 +13,30 @@ import {
 import { ShortcutsProvider } from "@pdomain/pdomain-ui/hooks";
 import type { InstalledApp, LaunchResult } from "@pdomain/pdomain-ui/shell";
 
-import { ProfilesPage } from "./pages/ProfilesPage";
-import { ProfileDetailPage } from "./pages/ProfileDetailPage";
-import { DatasetsPage } from "./pages/DatasetsPage";
-import { TypefaceKanbanPage } from "./pages/TypefaceKanbanPage";
-import { RunListPage } from "./pages/RunListPage";
-import { RunDetailPage } from "./pages/RunDetailPage";
-import { NewRunPage } from "./pages/NewRunPage";
-import { ModelsPage } from "./pages/ModelsPage";
-import { ModelDetailPage } from "./pages/ModelDetailPage";
-import { EvalFormPage } from "./pages/EvalFormPage";
-import { EvalResultPage } from "./pages/EvalResultPage";
-import { PublishPage } from "./pages/PublishPage";
 import { AppToaster, BannerStack } from "./components";
-import { TrainerHeader } from "./shell/TrainerHeader";
-import { TrainerRail } from "./shell/TrainerRail";
-import { useTrainerJobs, makeJobsProps } from "./shell/useTrainerJobs";
-import { useTrainerShortcuts } from "./shell/useTrainerShortcuts";
+import {
+  TrainerHeader,
+  TrainerRail,
+  makeJobsProps,
+  trainerSettingsPanels,
+  useTrainerJobs,
+  useTrainerShortcuts,
+} from "./shell";
+import {
+  ProfilesPage,
+  ProfileDetailPage,
+  DatasetsPage,
+  TypefaceKanbanPage,
+  RunListPage,
+  RunDetailPage,
+  NewRunPage,
+  ModelsPage,
+  ModelDetailPage,
+  EvalFormPage,
+  EvalResultPage,
+  PublishPage,
+} from "./pages";
 import { getAppEnv } from "./lib";
-import { trainerSettingsPanels } from "./shell/trainerSettingsPanels";
 
 const uiPrefsConfig = createApiUIPrefsConfig("/api/ui-prefs");
 
