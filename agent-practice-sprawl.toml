@@ -20,7 +20,7 @@ reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. O
 [[module]]
 name = "tests.frontend"
 paths = []
-tests = ["frontend/src/hooks/**", "frontend/src/lib/**", "frontend/src/pages/**", "frontend/src/shell/**", "frontend/src/stores/**", "frontend/src/App.test.tsx", "frontend/src/components/BannerStack.test.tsx", "frontend/src/components/HotkeyHelpDialog.test.tsx", "frontend/src/components/LogViewer.test.tsx", "frontend/src/components/LossChart.test.tsx", "frontend/src/components/ProfileEditDialog.test.tsx", "frontend/src/components/PublishDialog.test.tsx", "frontend/src/components/RunArgsEditor.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
+tests = ["frontend/src/lib/**", "frontend/src/pages/**", "frontend/src/shell/**", "frontend/src/stores/**", "frontend/src/App.test.tsx", "frontend/src/components/BannerStack.test.tsx", "frontend/src/components/HotkeyHelpDialog.test.tsx", "frontend/src/components/LogViewer.test.tsx", "frontend/src/components/LossChart.test.tsx", "frontend/src/components/ProfileEditDialog.test.tsx", "frontend/src/components/PublishDialog.test.tsx", "frontend/src/components/RunArgsEditor.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
 budget_lines = 3549
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
 owns = "Tests the frontend module."
@@ -245,3 +245,58 @@ name = "unassigned"
 paths = []
 budget_lines = 28
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+
+[[exception]]
+edge = "frontend -> frontend.components : frontend/src/components/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend -> frontend.lib : frontend/src/lib/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend -> frontend.pages : frontend/src/pages/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend -> frontend.shell : frontend/src/shell/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.components -> frontend.api : frontend/src/api/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.components -> frontend.lib : frontend/src/lib/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.lib -> frontend.api : frontend/src/api/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.pages -> frontend.api : frontend/src/api/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.pages -> frontend.components : frontend/src/components/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.pages -> frontend.stores : frontend/src/stores/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
+
+[[exception]]
+edge = "frontend.stores -> frontend.api : frontend/src/api/index.ts"
+reason = "declared public entry point of the target module"
+since = 2026-12-03
