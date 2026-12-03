@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
 import { useProfilesStore } from "../stores";
-import { ProfileEditDialog } from "../components/ProfileEditDialog";
+import { ProfileEditDialog } from "../components";
 import type { Profile } from "../api";
 
 type DialogState =

@@ -247,16 +247,6 @@ budget_lines = 28
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
 
 [[exception]]
-edge = "frontend -> frontend.components : frontend/src/components/AppToaster.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend -> frontend.components : frontend/src/components/BannerStack.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
 edge = "frontend -> frontend.pages : frontend/src/pages/DatasetsPage.tsx"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
@@ -338,40 +328,5 @@ since = 2026-12-02
 
 [[exception]]
 edge = "frontend -> frontend.shell : frontend/src/shell/useTrainerShortcuts.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/EvalMetricsTable.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/LogViewer.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/LossChart.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/ProfileEditDialog.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/PublishDialog.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/RunArgsEditor.tsx"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.components : frontend/src/components/kanban/KanbanBoard.tsx"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02

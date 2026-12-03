@@ -15,7 +15,7 @@ import {
   putTrainingDefaults,
   type TrainingArgs,
 } from "../api";
-import { RunArgsEditor } from "../components/RunArgsEditor";
+import { RunArgsEditor } from "../components";
 
 type Tab = "datasets" | "runs" | "models" | "defaults";
 type DefaultsTask = "detection" | "recognition";

@@ -7,7 +7,7 @@ import { fetchModels } from "../api";
 import type { ModelListItem } from "../api";
 import { fetchProfiles } from "../api";
 import type { Profile } from "../api";
-import { PublishDialog } from "../components/PublishDialog";
+import { PublishDialog } from "../components";
 
 type PublishTarget =
   | { kind: "dataset"; profile: Profile; task: string }

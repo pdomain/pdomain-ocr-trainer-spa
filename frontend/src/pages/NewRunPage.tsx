@@ -7,7 +7,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
-import { RunArgsEditor } from "../components/RunArgsEditor";
+import { RunArgsEditor } from "../components";
 import { fetchProfiles, fetchTrainingDefaultsOrSeed } from "../api";
 import type { Profile, TrainingArgs } from "../api";
 import { createRun } from "../api";

@@ -6,11 +6,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
-import { KanbanBoard } from "../components/kanban/KanbanBoard";
-import type {
-  KanbanColumnDef,
-  KanbanItemDef,
-} from "../components/kanban/KanbanBoard";
+import { KanbanBoard } from "../components";
+import type { KanbanColumnDef, KanbanItemDef } from "../components";
 import { useDatasetsStore } from "../stores";
 import type { KanbanColumnId, KanbanPageChip } from "../api";
 

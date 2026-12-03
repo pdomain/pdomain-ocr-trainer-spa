@@ -8,9 +8,8 @@ import { cancelRun, fetchRun, fetchRunProgress } from "../api";
 import type { Run } from "../api";
 import { subscribeToJob } from "../api";
 import type { JobEvent } from "../api";
-import { LogViewer } from "../components/LogViewer";
-import { LossChart } from "../components/LossChart";
-import type { MetricPoint } from "../components/LossChart";
+import { LogViewer, LossChart } from "../components";
+import type { MetricPoint } from "../components";
 
 const TERMINAL = new Set(["succeeded", "failed", "cancelled"]);
 

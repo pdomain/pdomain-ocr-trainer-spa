@@ -6,7 +6,7 @@ import { useParams } from "react-router-dom";
 import { Button, Card } from "@pdomain/pdomain-ui/primitives";
 import { fetchEvalResult } from "../api";
 import type { EvalResult } from "../api";
-import { EvalMetricsTable } from "../components/EvalMetricsTable";
+import { EvalMetricsTable } from "../components";
 
 export function EvalResultPage(): React.JSX.Element {
   const { runId = "" } = useParams<{ runId: string }>();
