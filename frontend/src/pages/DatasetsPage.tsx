@@ -11,7 +11,7 @@ import type {
   KanbanColumnDef,
   KanbanItemDef,
 } from "../components/kanban/KanbanBoard";
-import { useDatasetsStore } from "../stores/datasetsStore";
+import { useDatasetsStore } from "../stores";
 import type { KanbanColumnId, KanbanPageChip } from "../api";
 
 const COLUMNS: KanbanColumnDef[] = [

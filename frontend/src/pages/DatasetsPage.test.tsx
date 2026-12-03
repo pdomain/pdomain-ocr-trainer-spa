@@ -7,7 +7,7 @@ import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { DatasetsPage } from "./DatasetsPage";
-import { useDatasetsStore } from "../stores/datasetsStore";
+import { useDatasetsStore } from "../stores";
 import type { KanbanView } from "../api";
 
 function jsonResponse(

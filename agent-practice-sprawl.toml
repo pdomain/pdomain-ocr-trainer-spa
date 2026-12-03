@@ -375,13 +375,3 @@ since = 2026-12-02
 edge = "frontend.pages -> frontend.components : frontend/src/components/kanban/KanbanBoard.tsx"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.stores : frontend/src/stores/datasetsStore.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.pages -> frontend.stores : frontend/src/stores/profilesStore.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02

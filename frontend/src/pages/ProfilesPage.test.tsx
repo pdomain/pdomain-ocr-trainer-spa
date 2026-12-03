@@ -6,7 +6,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { ProfilesPage } from "./ProfilesPage";
-import { useProfilesStore } from "../stores/profilesStore";
+import { useProfilesStore } from "../stores";
 
 function jsonResponse(status: number, body: unknown): Response {
   return {
