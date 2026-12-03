@@ -97,11 +97,74 @@ capabilities = []
 consumers = []
 
 [[module]]
+name = "frontend.api"
+paths = ["frontend/src/api/**"]
+budget_lines = 973
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "Typed fetch clients for the trainer backend's HTTP API"
+capabilities = []
+consumers = ["frontend.components", "frontend.hooks", "frontend.lib", "frontend.pages", "frontend.stores"]
+
+[[module]]
+name = "frontend.components"
+paths = ["frontend/src/components/**"]
+budget_lines = 1559
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "Reusable UI components and dialogs shared by pages"
+capabilities = ["ui"]
+consumers = ["frontend.pages", "frontend"]
+
+[[module]]
+name = "frontend.hooks"
+paths = ["frontend/src/hooks/**"]
+budget_lines = 128
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "React hooks for server-sent notification streams"
+capabilities = ["ui"]
+consumers = []
+
+[[module]]
+name = "frontend.lib"
+paths = ["frontend/src/lib/**"]
+budget_lines = 480
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "Frontend helpers: environment, hotkey registry, toasts and error messages"
+capabilities = []
+consumers = ["frontend.components", "frontend.hooks", "frontend"]
+
+[[module]]
+name = "frontend.pages"
+paths = ["frontend/src/pages/**"]
+budget_lines = 2246
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "Route-level page components, one per screen"
+capabilities = ["ui"]
+consumers = ["frontend"]
+
+[[module]]
+name = "frontend.shell"
+paths = ["frontend/src/shell/**"]
+budget_lines = 301
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "Trainer app shell: header, rail, settings panels and shortcuts"
+capabilities = ["ui"]
+consumers = ["frontend"]
+
+[[module]]
+name = "frontend.stores"
+paths = ["frontend/src/stores/**"]
+budget_lines = 283
+reason = "Split from frontend 2026-12-02: current size plus 15%."
+owns = "Client-side state stores for profiles and datasets"
+capabilities = []
+consumers = ["frontend.pages"]
+
+[[module]]
 name = "frontend"
 paths = ["frontend/**"]
-budget_lines = 6370
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+budget_lines = 403
+reason = "Lowered 2026-12-02 after the directory split: remaining size plus 15%."
+owns = "Frontend app entry, routing and build and test configuration"
 capabilities = ["ui"]
 consumers = []
 
