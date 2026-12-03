@@ -103,7 +103,7 @@ budget_lines = 973
 reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Typed fetch clients for the trainer backend's HTTP API"
 capabilities = []
-consumers = ["frontend.components", "frontend.hooks", "frontend.lib", "frontend.pages", "frontend.stores"]
+consumers = ["frontend.components", "frontend.lib", "frontend.pages", "frontend.stores"]
 
 [[module]]
 name = "frontend.components"
@@ -115,22 +115,13 @@ capabilities = ["ui"]
 consumers = ["frontend.pages", "frontend"]
 
 [[module]]
-name = "frontend.hooks"
-paths = ["frontend/src/hooks/**"]
-budget_lines = 128
-reason = "Split from frontend 2026-12-02: current size plus 15%."
-owns = "React hooks for server-sent notification streams"
-capabilities = ["ui"]
-consumers = []
-
-[[module]]
 name = "frontend.lib"
 paths = ["frontend/src/lib/**"]
-budget_lines = 480
-reason = "Split from frontend 2026-12-02: current size plus 15%."
-owns = "Frontend helpers: environment, hotkey registry, toasts and error messages"
+budget_lines = 608
+reason = "Split from frontend 2026-12-02: current size plus 15%; absorbed frontend.hooks budget (128) 2026-12-03."
+owns = "Environment, hotkey registry, toasts, error messages, and the notification-stream hook"
 capabilities = []
-consumers = ["frontend.components", "frontend.hooks", "frontend"]
+consumers = ["frontend.components", "frontend"]
 
 [[module]]
 name = "frontend.pages"
@@ -266,11 +257,6 @@ reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
 
 [[exception]]
-edge = "frontend -> frontend.lib : frontend/src/lib/appEnv.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
 edge = "frontend -> frontend.pages : frontend/src/pages/DatasetsPage.tsx"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
@@ -352,16 +338,6 @@ since = 2026-12-02
 
 [[exception]]
 edge = "frontend -> frontend.shell : frontend/src/shell/useTrainerShortcuts.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.components -> frontend.lib : frontend/src/lib/hotkeyRegistry.ts"
-reason = "existing import exposed when split by directory; retire in redesign"
-since = 2026-12-02
-
-[[exception]]
-edge = "frontend.components -> frontend.lib : frontend/src/lib/toast.ts"
 reason = "existing import exposed when split by directory; retire in redesign"
 since = 2026-12-02
 

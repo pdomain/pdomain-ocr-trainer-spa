@@ -7,7 +7,7 @@
 
 import { useEffect, useRef, useSyncExternalStore } from "react";
 import { KeyCap } from "@pdomain/pdomain-ui/primitives";
-import { hotkeysByScope, subscribeHotkeys } from "../lib/hotkeyRegistry";
+import { hotkeysByScope, subscribeHotkeys } from "../lib";
 
 export interface HotkeyHelpDialogProps {
   /** Whether the dialog is open. */

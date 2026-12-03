@@ -31,7 +31,7 @@ import { TrainerHeader } from "./shell/TrainerHeader";
 import { TrainerRail } from "./shell/TrainerRail";
 import { useTrainerJobs, makeJobsProps } from "./shell/useTrainerJobs";
 import { useTrainerShortcuts } from "./shell/useTrainerShortcuts";
-import { getAppEnv } from "./lib/appEnv";
+import { getAppEnv } from "./lib";
 import { trainerSettingsPanels } from "./shell/trainerSettingsPanels";
 
 const uiPrefsConfig = createApiUIPrefsConfig("/api/ui-prefs");

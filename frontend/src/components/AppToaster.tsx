@@ -14,8 +14,8 @@
 
 import React from "react";
 import { Toaster as SonnerToaster, toast as sonnerToast } from "sonner";
-import type { Toast } from "../lib/toast";
-import { toastDuration } from "../lib/toast";
+import { toastDuration } from "../lib";
+import type { Toast } from "../lib";
 
 /** The single sonner toaster mount (spec 11 §6). */
 export function AppToaster(): React.JSX.Element {

@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { describe, expect, it } from "vitest";
 import { render } from "@testing-library/react";
 import type { JobEvent } from "../api";
-import type { Toast } from "../lib/toast";
+import type { Toast } from "./toast";
 import {
   terminalToast,
   useNotificationStream,
