@@ -28,16 +28,6 @@ capabilities = []
 consumers = []
 
 [[module]]
-name = "tests.pdomain_ocr_trainer_spa"
-paths = []
-tests = ["tests/unit/test_settings.py"]
-budget_lines = 12
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
-owns = "Tests the pdomain_ocr_trainer_spa module."
-capabilities = []
-consumers = []
-
-[[module]]
 name = "tests.pdomain_ocr_trainer_spa.adapters"
 paths = []
 tests = ["tests/unit/adapters/**"]
@@ -54,16 +44,6 @@ tests = ["tests/integration/api/**", "tests/unit/api/**", "tests/test_ui_prefs.p
 budget_lines = 1524
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
 owns = "Tests the pdomain_ocr_trainer_spa.api module."
-capabilities = []
-consumers = []
-
-[[module]]
-name = "tests.pdomain_ocr_trainer_spa.core"
-paths = []
-tests = ["tests/unit/test_app_state.py"]
-budget_lines = 29
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
-owns = "Tests the pdomain_ocr_trainer_spa.core module."
 capabilities = []
 consumers = []
 
@@ -104,16 +84,6 @@ tests = ["tests/unit/worker/**"]
 budget_lines = 266
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
 owns = "Tests the pdomain_ocr_trainer_spa.worker module."
-capabilities = []
-consumers = []
-
-[[module]]
-name = "tests.scripts"
-paths = []
-tests = ["tests/test_git_master_sources.py"]
-budget_lines = 43
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
-owns = "Tests the scripts module."
 capabilities = []
 consumers = []
 

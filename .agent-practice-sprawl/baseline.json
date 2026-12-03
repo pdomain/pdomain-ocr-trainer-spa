@@ -289,9 +289,6 @@
       "tests.pdomain_ocr_trainer_spa.api::clusters": {
         "value": 0
       },
-      "tests.pdomain_ocr_trainer_spa.core::clusters": {
-        "value": 0
-      },
       "tests.pdomain_ocr_trainer_spa.domain::clusters": {
         "value": 0
       },
@@ -302,12 +299,6 @@
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.worker::clusters": {
-        "value": 0
-      },
-      "tests.pdomain_ocr_trainer_spa::clusters": {
-        "value": 0
-      },
-      "tests.scripts::clusters": {
         "value": 0
       }
     },
