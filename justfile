@@ -561,3 +561,10 @@ _task-frontend-lint-check: frontend-install
     set -euo pipefail
     cd frontend
     just --quiet --working-directory . --justfile ../justfile _pnpm exec eslint . --max-warnings 0
+# Copy .env.just into each new git worktree of this checkout (idempotent).
+install-worktree-hook:
+    #!/bin/sh
+    set -eu
+    cmd='m=$(git worktree list --porcelain | sed -n "1s/^worktree //p"); f="$m/scripts/copy-build-scratch-env"; test ! -f "$f" || sh "$f"'
+    git config --local hook.build-scratch-env.command "$cmd"
+    git config --local --replace-all hook.build-scratch-env.event post-checkout
