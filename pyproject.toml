@@ -52,6 +52,7 @@ dev = [
     "ruff>=0.16.7",
     "httpx>=0.28",
     "httpx2>=2.12",
+    "pytest-timeout>=2.4",
 ]
 e2e = [
     "pytest-base-url>=2.1.0",
@@ -222,6 +223,10 @@ addopts = [
 testpaths = ["tests"]
 pythonpath = ["src", "."]
 asyncio_mode = "auto"
+# Per-test limit from pytest-timeout. The slowest default test takes about
+# 16s (test_put_device_persists_under_real_app_id); 120s leaves room for
+# a loaded machine and the wheel builds in tests/test_packaging.py.
+timeout = 120
 # pytest-asyncio 1.5 warns when this is unset, and filterwarnings=error
 # turns that warning into a failure. fixture-scope keeps the previous
 # loop scope, which matches each fixture's own scope.
