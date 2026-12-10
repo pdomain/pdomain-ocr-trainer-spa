@@ -2,14 +2,26 @@
 module.exports = {
   "forbidden": [
     {
-      "comment": "frontend.api (owns \"Typed fetch clients for the trainer backend's HTTP API\") may import no other module; import from an allowed module or a public file, or ask the owner to change the charter",
+      "comment": "frontend.api.jobs (owns no owns sentence yet) may import no other module; import from an allowed module or a public file, or ask the owner to change the charter",
+      "from": {
+        "path": "^(?:frontend/src/api/jobs/.*)$"
+      },
+      "name": "frontend.api.jobs",
+      "severity": "error",
+      "to": {
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$"
+      }
+    },
+    {
+      "comment": "frontend.api (owns \"Typed fetch clients for the trainer backend's HTTP API\") may import only frontend.api.jobs; import from an allowed module or a public file, or ask the owner to change the charter",
       "from": {
         "path": "^(?:frontend/src/api/.*)$"
       },
       "name": "frontend.api",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$"
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/jobs/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
+        "pathNot": "^(?:frontend/src/api/jobs/index\\.ts)$"
       }
     },
     {
@@ -20,32 +32,32 @@ module.exports = {
       "name": "frontend.components",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/api/jobs/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
         "pathNot": "^(?:frontend/src/api/index\\.ts|frontend/src/lib/index\\.ts)$"
       }
     },
     {
-      "comment": "frontend.lib (owns \"Environment, hotkey registry, toasts, error messages, and the notification-stream hook\") may import only frontend.api; import from an allowed module or a public file, or ask the owner to change the charter",
+      "comment": "frontend.lib (owns \"Environment, hotkey registry, toasts, error messages, and the notification-stream hook\") may import only frontend.api, frontend.api.jobs; import from an allowed module or a public file, or ask the owner to change the charter",
       "from": {
         "path": "^(?:frontend/src/lib/.*)$"
       },
       "name": "frontend.lib",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/components/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
-        "pathNot": "^(?:frontend/src/api/index\\.ts)$"
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/api/jobs/.*|frontend/src/components/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
+        "pathNot": "^(?:frontend/src/api/index\\.ts|frontend/src/api/jobs/index\\.ts)$"
       }
     },
     {
-      "comment": "frontend.pages (owns \"Route-level page components, one per screen\") may import only frontend.api, frontend.components, frontend.stores; import from an allowed module or a public file, or ask the owner to change the charter",
+      "comment": "frontend.pages (owns \"Route-level page components, one per screen\") may import only frontend.api, frontend.api.jobs, frontend.components, frontend.stores; import from an allowed module or a public file, or ask the owner to change the charter",
       "from": {
         "path": "^(?:frontend/src/pages/.*)$"
       },
       "name": "frontend.pages",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
-        "pathNot": "^(?:frontend/src/api/index\\.ts|frontend/src/components/index\\.ts|frontend/src/stores/index\\.ts)$"
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/api/jobs/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
+        "pathNot": "^(?:frontend/src/api/index\\.ts|frontend/src/api/jobs/index\\.ts|frontend/src/components/index\\.ts|frontend/src/stores/index\\.ts)$"
       }
     },
     {
@@ -56,7 +68,7 @@ module.exports = {
       "name": "frontend.shell",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$"
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/api/jobs/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$"
       }
     },
     {
@@ -67,7 +79,7 @@ module.exports = {
       "name": "frontend.stores",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
+        "path": "^(?:build_hooks/.*|frontend/.*|frontend/src/api/.*|frontend/src/api/jobs/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
         "pathNot": "^(?:frontend/src/api/index\\.ts)$"
       }
     },
@@ -79,7 +91,7 @@ module.exports = {
       "name": "frontend",
       "severity": "error",
       "to": {
-        "path": "^(?:build_hooks/.*|frontend/src/api/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
+        "path": "^(?:build_hooks/.*|frontend/src/api/.*|frontend/src/api/jobs/.*|frontend/src/components/.*|frontend/src/lib/.*|frontend/src/pages/.*|frontend/src/shell/.*|frontend/src/stores/.*|scripts/.*|src/.*|src/pdomain_ocr_trainer_spa/.*|src/pdomain_ocr_trainer_spa/adapters/.*|src/pdomain_ocr_trainer_spa/api/.*|src/pdomain_ocr_trainer_spa/core/.*|src/pdomain_ocr_trainer_spa/domain/.*|src/pdomain_ocr_trainer_spa/domain/datasets\\.py|src/pdomain_ocr_trainer_spa/domain/eval\\.py|src/pdomain_ocr_trainer_spa/domain/labeler_export\\.py|src/pdomain_ocr_trainer_spa/domain/models\\.py|src/pdomain_ocr_trainer_spa/domain/runs\\.py|src/pdomain_ocr_trainer_spa/domain/training_defaults\\.py|src/pdomain_ocr_trainer_spa/middleware/.*|src/pdomain_ocr_trainer_spa/training/.*|src/pdomain_ocr_trainer_spa/worker/.*)$",
         "pathNot": "^(?:frontend/src/components/index\\.ts|frontend/src/lib/index\\.ts|frontend/src/pages/index\\.ts|frontend/src/shell/index\\.ts)$"
       }
     }

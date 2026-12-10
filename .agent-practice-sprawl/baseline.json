@@ -8,7 +8,7 @@
     "arch-divergent": {},
     "arch-middle-man": {},
     "arch-passthrough": {
-      "frontend/src/api/jobs.ts::<module>": {
+      "frontend/src/api/jobs/index.ts::<module>": {
         "value": 1
       },
       "src/pdomain_ocr_trainer_spa/adapters/model_registry/fake.py::<module>": {
@@ -52,6 +52,11 @@
         "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend->frontend.shell",
         "value": 1
       },
+      "frontend.api->frontend.api.jobs": {
+        "accepted": "2026-12-10",
+        "reason": "Handoff h-20261210-1458-0272: frontend.api already reaches the job stream through the frontend.api charter.",
+        "value": 1
+      },
       "frontend.components->frontend.api": {
         "accepted": "2026-12-10",
         "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.components->frontend.api",
@@ -65,12 +70,22 @@
       "frontend.lib->frontend.api": {
         "accepted": "2026-12-10",
         "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.lib->frontend.api",
-        "value": 2
+        "value": 1
+      },
+      "frontend.lib->frontend.api.jobs": {
+        "accepted": "2026-12-10",
+        "reason": "Handoff h-20261210-1458-0272: frontend.lib already reaches the job stream through the frontend.api charter.",
+        "value": 1
       },
       "frontend.pages->frontend.api": {
         "accepted": "2026-12-10",
         "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.pages->frontend.api",
         "value": 9
+      },
+      "frontend.pages->frontend.api.jobs": {
+        "accepted": "2026-12-10",
+        "reason": "Handoff h-20261210-1458-0272: frontend.pages already reaches the job stream through the frontend.api charter.",
+        "value": 1
       },
       "frontend.pages->frontend.components": {
         "accepted": "2026-12-10",
@@ -125,6 +140,21 @@
       }
     },
     "edges": {
+      "frontend.api -> frontend.api.jobs : frontend/src/api/jobs/index.ts": {
+        "accepted": "2026-12-10",
+        "reason": "Handoff h-20261210-1458-0272: preserve the existing frontend.api job-stream import across the frontend.api split.",
+        "value": 1
+      },
+      "frontend.lib -> frontend.api.jobs : frontend/src/api/jobs/index.ts": {
+        "accepted": "2026-12-10",
+        "reason": "Handoff h-20261210-1458-0272: preserve the existing frontend.lib job-stream import across the frontend.api split.",
+        "value": 1
+      },
+      "frontend.pages -> frontend.api.jobs : frontend/src/api/jobs/index.ts": {
+        "accepted": "2026-12-10",
+        "reason": "Handoff h-20261210-1458-0272: preserve the existing frontend.pages job-stream import across the frontend.api split.",
+        "value": 1
+      },
       "pdomain_ocr_trainer_spa -> pdomain_ocr_trainer_spa.adapters : src/pdomain_ocr_trainer_spa/adapters/builders.py": {
         "value": 1
       },
@@ -400,6 +430,9 @@
       "build_hooks::clusters": {
         "value": 0
       },
+      "frontend.api.jobs::clusters": {
+        "value": 0
+      },
       "frontend.api::clusters": {
         "value": 1
       },
@@ -519,8 +552,11 @@
     "module-consumer": {},
     "module-prefixes": {},
     "module-surface": {
+      "frontend.api.jobs::export": {
+        "value": 10
+      },
       "frontend.api::export": {
-        "value": 145
+        "value": 135
       },
       "frontend.components::export": {
         "value": 41
@@ -852,7 +888,7 @@
       }
     },
     "smell-vague-name": {
-      "frontend/src/api/jobs.ts::handle": {
+      "frontend/src/api/jobs/index.ts::handle": {
         "value": 1
       }
     },

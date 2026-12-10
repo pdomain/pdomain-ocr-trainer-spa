@@ -231,14 +231,25 @@ capabilities = []
 consumers = []
 
 [[module]]
+name = "frontend.api.jobs"
+paths = ["frontend/src/api/jobs/**"]
+budget_lines = 135
+reason = "Split from frontend.api: 117 source lines plus 15%."
+owns = ""
+capabilities = []
+consumers = ["frontend.api", "frontend.lib", "frontend.pages"]
+may_import = []
+public = ["frontend/src/api/jobs/index.ts"]
+
+[[module]]
 name = "frontend.api"
 paths = ["frontend/src/api/**"]
-budget_lines = 973
-reason = "Split from frontend 2026-12-02: current size plus 15%."
+budget_lines = 838
+reason = "Keep the combined frontend.api budget at 973 after splitting out job events."
 owns = "Typed fetch clients for the trainer backend's HTTP API"
 capabilities = []
 consumers = ["frontend.components", "frontend.lib", "frontend.pages", "frontend.stores"]
-may_import = []
+may_import = ["frontend.api.jobs"]
 public = ["frontend/src/api/index.ts"]
 
 [[module]]
@@ -260,7 +271,7 @@ reason = "Split from frontend 2026-12-02: current size plus 15%; absorbed fronte
 owns = "Environment, hotkey registry, toasts, error messages, and the notification-stream hook"
 capabilities = []
 consumers = ["frontend.components", "frontend"]
-may_import = ["frontend.api"]
+may_import = ["frontend.api", "frontend.api.jobs"]
 public = ["frontend/src/lib/index.ts"]
 
 [[module]]
@@ -271,7 +282,7 @@ reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Route-level page components, one per screen"
 capabilities = ["ui"]
 consumers = ["frontend"]
-may_import = ["frontend.api", "frontend.components", "frontend.stores"]
+may_import = ["frontend.api", "frontend.api.jobs", "frontend.components", "frontend.stores"]
 public = ["frontend/src/pages/index.ts"]
 
 [[module]]

@@ -6,8 +6,8 @@ import { useParams } from "react-router-dom";
 import { Badge, Button, Card } from "@pdomain/pdomain-ui/primitives";
 import { cancelRun, fetchRun, fetchRunProgress } from "../api";
 import type { Run } from "../api";
-import { subscribeToJob } from "../api";
-import type { JobEvent } from "../api";
+import { subscribeToJob } from "../api/jobs";
+import type { JobEvent } from "../api/jobs";
 import { LogViewer, LossChart } from "../components";
 import type { MetricPoint } from "../components";
 
