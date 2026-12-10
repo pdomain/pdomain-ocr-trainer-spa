@@ -31,7 +31,63 @@
       }
     },
     "arch-version-pair": {},
-    "boundary-edges": {},
+    "boundary-edges": {
+      "frontend->frontend.components": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c",
+        "value": 1
+      },
+      "frontend->frontend.lib": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend->frontend.lib",
+        "value": 1
+      },
+      "frontend->frontend.pages": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend->frontend.pages",
+        "value": 1
+      },
+      "frontend->frontend.shell": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend->frontend.shell",
+        "value": 1
+      },
+      "frontend.components->frontend.api": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.components->frontend.api",
+        "value": 3
+      },
+      "frontend.components->frontend.lib": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.components->frontend.lib",
+        "value": 2
+      },
+      "frontend.lib->frontend.api": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.lib->frontend.api",
+        "value": 2
+      },
+      "frontend.pages->frontend.api": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.pages->frontend.api",
+        "value": 9
+      },
+      "frontend.pages->frontend.components": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.pages->frontend.components",
+        "value": 7
+      },
+      "frontend.pages->frontend.stores": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.pages->frontend.stores",
+        "value": 2
+      },
+      "frontend.stores->frontend.api": {
+        "accepted": "2026-12-10",
+        "reason": "frontend public-entry edges approved as owner decisions D1-D3 in 671222c: frontend.stores->frontend.api",
+        "value": 2
+      }
+    },
     "boundary-edges-full": {},
     "clones": {
       "frontend/src/api/datasets.ts <> frontend/src/api/datasets.ts": {
@@ -313,6 +369,16 @@
       "frontend.stores -> frontend.api : frontend/src/api/index.ts": {
         "accepted": "2026-12-09",
         "reason": "Owner approved 2026-12-09 (pda:ovr, b-20261209-2208-37c6)",
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py": {
+        "accepted": "2026-12-10",
+        "reason": "domain.datasets->domain and domain.training->domain via profiles.py, from the 17bcc42 domain split; owner approved 2026-12-10",
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py": {
+        "accepted": "2026-12-10",
+        "reason": "domain.datasets->domain and domain.training->domain via profiles.py, from the 17bcc42 domain split; owner approved 2026-12-10",
         "value": 1
       }
     },
