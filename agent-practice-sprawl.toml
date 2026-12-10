@@ -3,7 +3,7 @@ mode = "observe"
 dup_min_lines = 8
 source = ["**/*.c", "**/*.cc", "**/*.cjs", "**/*.cpp", "**/*.cts", "**/*.go", "**/*.h", "**/*.hpp", "**/*.java", "**/*.js", "**/*.jsx", "**/*.mjs", "**/*.mts", "**/*.py", "**/*.rb", "**/*.rs", "**/*.sh", "**/*.ts", "**/*.tsx"]
 tests = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
-generated = ["docs/**/templates/**"]
+generated = ["docs/**/templates/**", ".agent-practice-sprawl/rules/**"]
 vendor = []
 
 [hygiene]
@@ -92,7 +92,7 @@ name = "build_hooks"
 paths = ["build_hooks/**"]
 budget_lines = 50
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Checks the built SPA assets required to package the wheel."
 capabilities = []
 consumers = []
 
@@ -104,6 +104,8 @@ reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Typed fetch clients for the trainer backend's HTTP API"
 capabilities = []
 consumers = ["frontend.components", "frontend.lib", "frontend.pages", "frontend.stores"]
+may_import = []
+public = ["frontend/src/api/index.ts"]
 
 [[module]]
 name = "frontend.components"
@@ -113,6 +115,8 @@ reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Reusable UI components and dialogs shared by pages"
 capabilities = ["ui"]
 consumers = ["frontend.pages", "frontend"]
+may_import = ["frontend.api", "frontend.lib"]
+public = ["frontend/src/components/index.ts"]
 
 [[module]]
 name = "frontend.lib"
@@ -122,6 +126,8 @@ reason = "Split from frontend 2026-12-02: current size plus 15%; absorbed fronte
 owns = "Environment, hotkey registry, toasts, error messages, and the notification-stream hook"
 capabilities = []
 consumers = ["frontend.components", "frontend"]
+may_import = ["frontend.api"]
+public = ["frontend/src/lib/index.ts"]
 
 [[module]]
 name = "frontend.pages"
@@ -131,6 +137,8 @@ reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Route-level page components, one per screen"
 capabilities = ["ui"]
 consumers = ["frontend"]
+may_import = ["frontend.api", "frontend.components", "frontend.stores"]
+public = ["frontend/src/pages/index.ts"]
 
 [[module]]
 name = "frontend.shell"
@@ -140,6 +148,8 @@ reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Trainer app shell: header, rail, settings panels and shortcuts"
 capabilities = ["ui"]
 consumers = ["frontend"]
+may_import = []
+public = ["frontend/src/shell/index.ts"]
 
 [[module]]
 name = "frontend.stores"
@@ -149,6 +159,8 @@ reason = "Split from frontend 2026-12-02: current size plus 15%."
 owns = "Client-side state stores for profiles and datasets"
 capabilities = []
 consumers = ["frontend.pages"]
+may_import = ["frontend.api"]
+public = ["frontend/src/stores/index.ts"]
 
 [[module]]
 name = "frontend"
@@ -158,13 +170,15 @@ reason = "Lowered 2026-12-02 after the directory split: remaining size plus 15%.
 owns = "Frontend app entry, routing and build and test configuration"
 capabilities = ["ui"]
 consumers = []
+may_import = ["frontend.components", "frontend.lib", "frontend.pages", "frontend.shell"]
+public = []
 
 [[module]]
 name = "scripts"
 paths = ["scripts/**"]
 budget_lines = 927
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Runs repository setup, local development, CI and release tasks."
 capabilities = []
 consumers = []
 
@@ -173,7 +187,7 @@ name = "pdomain_ocr_trainer_spa.adapters"
 paths = ["src/pdomain_ocr_trainer_spa/adapters/**"]
 budget_lines = 819
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Connects trainer services to storage, dataset sources, authentication and model registries."
 capabilities = ["network"]
 consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
 
@@ -182,7 +196,7 @@ name = "pdomain_ocr_trainer_spa.api"
 paths = ["src/pdomain_ocr_trainer_spa/api/**"]
 budget_lines = 1251
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Maps trainer HTTP requests and responses to application operations."
 capabilities = ["network"]
 consumers = ["pdomain_ocr_trainer_spa"]
 
@@ -191,7 +205,7 @@ name = "pdomain_ocr_trainer_spa.core"
 paths = ["src/pdomain_ocr_trainer_spa/core/**"]
 budget_lines = 375
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Defines shared application state, models, errors and enums."
 capabilities = ["network"]
 consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.middleware", "pdomain_ocr_trainer_spa.training", "pdomain_ocr_trainer_spa.worker"]
 
@@ -200,7 +214,7 @@ name = "pdomain_ocr_trainer_spa.domain"
 paths = ["src/pdomain_ocr_trainer_spa/domain/**"]
 budget_lines = 2429
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Implements trainer operations for datasets, profiles, runs, evaluation and publication."
 capabilities = []
 consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
 
@@ -209,7 +223,7 @@ name = "pdomain_ocr_trainer_spa.middleware"
 paths = ["src/pdomain_ocr_trainer_spa/middleware/**"]
 budget_lines = 56
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Adds request IDs and translates request errors into HTTP responses."
 capabilities = ["network"]
 consumers = ["pdomain_ocr_trainer_spa"]
 
@@ -218,7 +232,7 @@ name = "pdomain_ocr_trainer_spa.training"
 paths = ["src/pdomain_ocr_trainer_spa/training/**"]
 budget_lines = 395
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Translates SPA run settings, commands and events for the training worker."
 capabilities = []
 consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.worker"]
 
@@ -227,7 +241,7 @@ name = "pdomain_ocr_trainer_spa.worker"
 paths = ["src/pdomain_ocr_trainer_spa/worker/**"]
 budget_lines = 380
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Executes training and evaluation in worker subprocesses."
 capabilities = []
 consumers = []
 
@@ -236,7 +250,7 @@ name = "pdomain_ocr_trainer_spa"
 paths = ["src/pdomain_ocr_trainer_spa/**", "src/**"]
 budget_lines = 374
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = ""
+owns = "Loads settings and assembles and starts the trainer application."
 capabilities = ["network"]
 consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.training"]
 
