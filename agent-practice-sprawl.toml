@@ -14,16 +14,126 @@ max_unpushed_commits = 30
 [[module]]
 name = "tests"
 paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
-budget_lines = 2405
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+budget_lines = 65
+reason = "Lowered 2026-12-10 after splitting its files into per-package test modules: 56 test lines (conftest.py and package markers) plus 15%."
+
+[[module]]
+name = "tests.frontend.components"
+paths = []
+tests = ["frontend/src/components/**"]
+budget_lines = 602
+reason = "Split from tests.frontend 2026-12-10: 523 test lines plus 15%."
+owns = "Tests the frontend.components module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.lib"
+paths = []
+tests = ["frontend/src/lib/**"]
+budget_lines = 295
+reason = "Split from tests.frontend 2026-12-10: 256 test lines plus 15%."
+owns = "Tests the frontend.lib module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.pages"
+paths = []
+tests = ["frontend/src/pages/**"]
+budget_lines = 1893
+reason = "Split from tests.frontend 2026-12-10: 1646 test lines plus 15%."
+owns = "Tests the frontend.pages module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.shell"
+paths = []
+tests = ["frontend/src/shell/**"]
+budget_lines = 363
+reason = "Split from tests.frontend 2026-12-10: 315 test lines plus 15%."
+owns = "Tests the frontend.shell module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.stores"
+paths = []
+tests = ["frontend/src/stores/**"]
+budget_lines = 303
+reason = "Split from tests.frontend 2026-12-10: 263 test lines plus 15%."
+owns = "Tests the frontend.stores module."
+capabilities = []
+consumers = []
 
 [[module]]
 name = "tests.frontend"
 paths = []
-tests = ["frontend/src/lib/**", "frontend/src/pages/**", "frontend/src/shell/**", "frontend/src/stores/**", "frontend/src/App.test.tsx", "frontend/src/components/BannerStack.test.tsx", "frontend/src/components/HotkeyHelpDialog.test.tsx", "frontend/src/components/LogViewer.test.tsx", "frontend/src/components/LossChart.test.tsx", "frontend/src/components/ProfileEditDialog.test.tsx", "frontend/src/components/PublishDialog.test.tsx", "frontend/src/components/RunArgsEditor.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
-budget_lines = 3549
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+tests = ["frontend/src/App.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
+budget_lines = 112
+reason = "Split 2026-12-10 into per-area test modules: 97 test lines plus 15%."
 owns = "Tests the frontend module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.e2e"
+paths = []
+tests = ["tests/e2e/**"]
+budget_lines = 876
+reason = "Split from tests 2026-12-10: 761 test lines plus 15%."
+owns = "Tests the running trainer in a browser against the real server."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.api"
+paths = []
+tests = ["frontend/src/api/**"]
+budget_lines = 401
+reason = "Split from tests 2026-12-10: 348 test lines plus 15%."
+owns = "Tests the frontend.api module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.packaging"
+paths = []
+tests = ["tests/test_packaging.py", "tests/test_opencv_distribution.py"]
+budget_lines = 358
+reason = "Split from tests 2026-12-10: 311 test lines plus 15%."
+owns = "Tests wheel and sdist packaging and the installed OpenCV distribution."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa"
+paths = []
+tests = ["tests/unit/test_settings.py", "tests/unit/test_version.py", "tests/unit/test_dynamic_port.py", "tests/unit/test_bootstrap_suite_app.py", "tests/unit/test_app_state.py", "tests/test_routes_root.py"]
+budget_lines = 390
+reason = "Split from tests 2026-12-10: 339 test lines plus 15%."
+owns = "Tests the pdomain_ocr_trainer_spa module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.scripts"
+paths = []
+tests = ["tests/test_git_master_sources.py", "tests/test_worktree_hook.py"]
+budget_lines = 197
+reason = "Split from tests 2026-12-10: 171 test lines plus 15%."
+owns = "Tests the scripts module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.slow"
+paths = []
+tests = ["tests/slow/**", "tests/fixtures/**"]
+budget_lines = 271
+reason = "Split from tests 2026-12-10: 235 test lines plus 15%."
+owns = "Tests worker subprocess runs end to end with torch-free stub workers."
 capabilities = []
 consumers = []
 
@@ -48,11 +158,31 @@ capabilities = []
 consumers = []
 
 [[module]]
+name = "tests.pdomain_ocr_trainer_spa.domain.datasets"
+paths = []
+tests = ["tests/unit/domain/test_datasets.py", "tests/unit/domain/test_labeler_export.py"]
+budget_lines = 788
+reason = "Split from tests.pdomain_ocr_trainer_spa.domain 2026-12-09: 685 test lines plus 15%; the three parts share the old 1752-line budget."
+owns = "Tests the pdomain_ocr_trainer_spa.domain.datasets module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.domain.training"
+paths = []
+tests = ["tests/unit/domain/test_runs.py", "tests/unit/domain/test_eval.py", "tests/unit/domain/test_models.py", "tests/unit/domain/test_training_defaults.py"]
+budget_lines = 725
+reason = "Split from tests.pdomain_ocr_trainer_spa.domain 2026-12-09: 631 test lines plus 15%; the three parts share the old 1752-line budget."
+owns = "Tests the pdomain_ocr_trainer_spa.domain.training module."
+capabilities = []
+consumers = []
+
+[[module]]
 name = "tests.pdomain_ocr_trainer_spa.domain"
 paths = []
-tests = ["tests/unit/domain/**"]
-budget_lines = 1752
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+tests = ["tests/unit/domain/**", "tests/unit/test_publish_domain.py"]
+budget_lines = 310
+reason = "Split 2026-12-09: 207 test lines plus 15%; the three parts share the old 1752-line budget. Raised 2026-12-10 to 269 test lines plus 15% when test_publish_domain.py moved in from tests."
 owns = "Tests the pdomain_ocr_trainer_spa.domain module."
 capabilities = []
 consumers = []
@@ -207,16 +337,34 @@ budget_lines = 375
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
 owns = "Defines shared application state, models, errors and enums."
 capabilities = ["network"]
-consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.middleware", "pdomain_ocr_trainer_spa.training", "pdomain_ocr_trainer_spa.worker"]
+consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.domain.datasets", "pdomain_ocr_trainer_spa.domain.training", "pdomain_ocr_trainer_spa.middleware", "pdomain_ocr_trainer_spa.training", "pdomain_ocr_trainer_spa.worker"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.domain.datasets"
+paths = ["src/pdomain_ocr_trainer_spa/domain/datasets.py", "src/pdomain_ocr_trainer_spa/domain/labeler_export.py"]
+budget_lines = 772
+reason = "Split from pdomain_ocr_trainer_spa.domain 2026-12-09: 671 source lines plus 15%; the three parts share the old 2429-line budget."
+owns = "Implements the dataset kanban for recognition and detection chips and reads labeler exports."
+capabilities = []
+consumers = ["pdomain_ocr_trainer_spa.api"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.domain.training"
+paths = ["src/pdomain_ocr_trainer_spa/domain/runs.py", "src/pdomain_ocr_trainer_spa/domain/eval.py", "src/pdomain_ocr_trainer_spa/domain/models.py", "src/pdomain_ocr_trainer_spa/domain/training_defaults.py"]
+budget_lines = 1106
+reason = "Split from pdomain_ocr_trainer_spa.domain 2026-12-09: 962 source lines plus 15%; the three parts share the old 2429-line budget."
+owns = "Implements training runs, evaluation, trained models and per-profile training defaults."
+capabilities = []
+consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
 
 [[module]]
 name = "pdomain_ocr_trainer_spa.domain"
 paths = ["src/pdomain_ocr_trainer_spa/domain/**"]
-budget_lines = 2429
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = "Implements trainer operations for datasets, profiles, runs, evaluation and publication."
+budget_lines = 551
+reason = "Split 2026-12-09: 479 source lines plus 15%; the three parts share the old 2429-line budget."
+owns = "Implements training profiles, Hugging Face publish checks and environment banners."
 capabilities = []
-consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
+consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain.datasets", "pdomain_ocr_trainer_spa.domain.training"]
 
 [[module]]
 name = "pdomain_ocr_trainer_spa.middleware"
@@ -252,7 +400,7 @@ budget_lines = 374
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
 owns = "Loads settings and assembles and starts the trainer application."
 capabilities = ["network"]
-consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.training"]
+consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.domain.datasets", "pdomain_ocr_trainer_spa.domain.training", "pdomain_ocr_trainer_spa.training"]
 
 [[module]]
 name = "unassigned"
@@ -314,3 +462,13 @@ since = 2026-12-03
 edge = "frontend.stores -> frontend.api : frontend/src/api/index.ts"
 reason = "declared public entry point of the target module"
 since = 2026-12-03
+
+[[exception]]
+edge = "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py"
+reason = "Split-crossing edge from the 2026-12-09 domain split: dataset operations read training profiles, which stay in the parent. Owner to review."
+since = 2026-12-10
+
+[[exception]]
+edge = "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py"
+reason = "Split-crossing edge from the 2026-12-09 domain split: training runs and defaults read training profiles, which stay in the parent. Owner to review."
+since = 2026-12-10

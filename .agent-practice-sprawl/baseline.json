@@ -156,28 +156,28 @@
       "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/banners.py": {
         "value": 1
       },
-      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/datasets.py": {
-        "value": 1
-      },
-      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/eval.py": {
-        "value": 1
-      },
-      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/labeler_export.py": {
-        "value": 1
-      },
-      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/models.py": {
-        "value": 1
-      },
       "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py": {
         "value": 1
       },
       "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/publish.py": {
         "value": 1
       },
-      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/runs.py": {
+      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain.datasets : src/pdomain_ocr_trainer_spa/domain/datasets.py": {
         "value": 1
       },
-      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/training_defaults.py": {
+      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain.datasets : src/pdomain_ocr_trainer_spa/domain/labeler_export.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain.training : src/pdomain_ocr_trainer_spa/domain/eval.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain.training : src/pdomain_ocr_trainer_spa/domain/models.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain.training : src/pdomain_ocr_trainer_spa/domain/runs.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.domain.training : src/pdomain_ocr_trainer_spa/domain/training_defaults.py": {
         "value": 1
       },
       "pdomain_ocr_trainer_spa.api -> pdomain_ocr_trainer_spa.training : src/pdomain_ocr_trainer_spa/training/worker_cmd.py": {
@@ -198,13 +198,10 @@
       "pdomain_ocr_trainer_spa.core -> pdomain_ocr_trainer_spa.adapters : src/pdomain_ocr_trainer_spa/adapters/storage/__init__.py": {
         "value": 1
       },
-      "pdomain_ocr_trainer_spa.core -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/runs.py": {
+      "pdomain_ocr_trainer_spa.core -> pdomain_ocr_trainer_spa.domain.training : src/pdomain_ocr_trainer_spa/domain/runs.py": {
         "value": 1
       },
       "pdomain_ocr_trainer_spa.domain -> pdomain_ocr_trainer_spa : src/pdomain_ocr_trainer_spa/settings.py": {
-        "value": 1
-      },
-      "pdomain_ocr_trainer_spa.domain -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/app_state.py": {
         "value": 1
       },
       "pdomain_ocr_trainer_spa.domain -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/enums.py": {
@@ -214,6 +211,33 @@
         "value": 1
       },
       "pdomain_ocr_trainer_spa.domain -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/models.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa : src/pdomain_ocr_trainer_spa/settings.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/enums.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/errors.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/models.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa : src/pdomain_ocr_trainer_spa/settings.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/app_state.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/enums.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/errors.py": {
+        "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/models.py": {
         "value": 1
       },
       "pdomain_ocr_trainer_spa.middleware -> pdomain_ocr_trainer_spa.core : src/pdomain_ocr_trainer_spa/core/errors.py": {
@@ -340,8 +364,14 @@
       "pdomain_ocr_trainer_spa.core::clusters": {
         "value": 0
       },
-      "pdomain_ocr_trainer_spa.domain::clusters": {
+      "pdomain_ocr_trainer_spa.domain.datasets::clusters": {
+        "value": 0
+      },
+      "pdomain_ocr_trainer_spa.domain.training::clusters": {
         "value": 1
+      },
+      "pdomain_ocr_trainer_spa.domain::clusters": {
+        "value": 0
       },
       "pdomain_ocr_trainer_spa.middleware::clusters": {
         "value": 0
@@ -358,13 +388,43 @@
       "scripts::clusters": {
         "value": 0
       },
+      "tests.e2e::clusters": {
+        "value": 0
+      },
+      "tests.frontend.api::clusters": {
+        "value": 0
+      },
+      "tests.frontend.components::clusters": {
+        "value": 0
+      },
+      "tests.frontend.lib::clusters": {
+        "value": 0
+      },
+      "tests.frontend.pages::clusters": {
+        "value": 0
+      },
+      "tests.frontend.shell::clusters": {
+        "value": 0
+      },
+      "tests.frontend.stores::clusters": {
+        "value": 0
+      },
       "tests.frontend::clusters": {
+        "value": 0
+      },
+      "tests.packaging::clusters": {
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.adapters::clusters": {
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.api::clusters": {
+        "value": 0
+      },
+      "tests.pdomain_ocr_trainer_spa.domain.datasets::clusters": {
+        "value": 0
+      },
+      "tests.pdomain_ocr_trainer_spa.domain.training::clusters": {
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.domain::clusters": {
@@ -377,6 +437,15 @@
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.worker::clusters": {
+        "value": 0
+      },
+      "tests.pdomain_ocr_trainer_spa::clusters": {
+        "value": 0
+      },
+      "tests.scripts::clusters": {
+        "value": 0
+      },
+      "tests.slow::clusters": {
         "value": 0
       }
     },
