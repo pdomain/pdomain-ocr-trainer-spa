@@ -425,6 +425,10 @@ docs:
 agent-practice-sprawl *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
+    if [[ ! -x frontend/node_modules/.bin/depcruise ]]; then
+        just --quiet frontend-install >&2
+    fi
+    export AGENT_PRACTICE_SPRAWL_DEPCRUISE=./frontend/node_modules/.bin/depcruise
     exec agent-practice-sprawl check --no-update "$@"
 
 ci-full:

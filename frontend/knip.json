@@ -11,7 +11,8 @@
     "@radix-ui/react-tabs",
     "@radix-ui/react-toggle-group",
     "@radix-ui/react-tooltip",
-    "clsx"
+    "clsx",
+    "dependency-cruiser"
   ],
   "ignoreExportsUsedInFile": true,
   "ignore": ["src/api/**", "src/components/AppToaster.tsx"]
