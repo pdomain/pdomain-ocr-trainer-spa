@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-13
+Last verified: 2026-12-09
 Kind: issue
 Level: I1
 ---
@@ -14,8 +14,11 @@ Level: I1
 - **Kind:** issue
 - **Status:** active
 - **Level:** I1
-- **Last verified:** 2026-11-13
+- **Last verified:** 2026-12-09
 - **Resolution:** Open
+- **Request type:** Feature request
+- **Request state:** Proposed
+- **Workflow:** train
 - **Severity:** Medium — umbrella tracker for remaining post-core milestones
 - **Affected version:** pdomain-ocr-trainer-spa master @ cutover 2026-07-21
 - **Read when:** orienting to M0–M14 status or former GH #1
@@ -68,7 +71,12 @@ ledger is not the remaining-work list.
 - [M13 Glyph eval slicing](2026-07-21-gh-015-m13-glyph-eval-slicing.md)
 - [M14 Glyph classifier](2026-07-21-gh-016-m14-glyph-classifier.md)
 
-### 3. Original body
+### 3. Issue log of 2026-12-09
+
+The 2026-12-09 issue-log run walked the train and check workflows and filed
+the gaps it found. See the [workflow review](2026-12-09-workflow-review.md).
+
+### 4. Original body
 
 Tracking spec for the pd-ocr-trainer-spa implementation roadmap. Plan path
 cited `docs/plans/2026-05-21-pd-ocr-trainer-spa-milestones.md` (later retired
@@ -98,6 +106,16 @@ into architecture + intent map).
 
 - Core M0–M11 product paths already shipped, with the exceptions on the
   roadmap: production eval raises, and publish does not upload.
+
+## Work graph
+
+```yaml
+- id: trainer:req-milestone-umbrella
+  kind: request
+  links:
+    part_of: intake:req-pdomain-ocr-toolkit
+    originates_from: [trainer:obs-train-walkthrough]
+```
 
 ## Resolution
 

@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-14
-Last verified: 2026-11-07
+Last verified: 2026-12-09
 Kind: process
 ---
 
@@ -27,8 +27,8 @@ Repository agents enter this workflow through [AGENTS.md](AGENTS.md) and
 Use in order; stop when results are found:
 
 1. MCP `agent_practice_docs_search` / `agent_practice_docs_neighbors` — preferred (in-session, ranked).
-2. `agent-practice-docs search` / `agent-practice-docs neighbors` via Bash — MCP absent, package
-   installed.
+2. `agent-practice-docs search` / `agent-practice-docs neighbors` via Bash when
+   tool discovery finds no MCP tools or the server is disconnected.
 3. `rg` over `docs/` — agent-practice-docs absent; read each hit's `## Agent Index`.
 
 Empty-result rule: an empty `agent_practice_docs_search` result is not proof of absence. Broaden
@@ -55,9 +55,18 @@ required current-state, intent, or governance reads.
 ## Lifecycle semantics
 
 Nodes carry `status` (draft → active → implemented → retired) and `provenance`.
-Retired, superseded, abandoned, or stale nodes are not current truth; do not
-rely on them. `provenance: inferred` plus age over 30 days means
-legacy-unverified; require human-verified status.
+Verify stale docs before relying on them. Retired, superseded, and abandoned
+docs record past work. The checker uses the configured 30-day freshness
+window for stale findings. It reports inferred live status as
+`legacy_unverified` at any age. Check the evidence and declare the status.
+
+## Authoring docs (indexable by default)
+
+Give new governed docs YAML frontmatter and a matching Agent Index. Link to
+each new doc from an existing governed doc. Stage new files so the Git-backed
+index can discover them. Exclude templates and generated fragments in
+`agent-practice-docs.toml` or with a top-of-file
+`<!-- agent-practice-docs: ignore -->` marker.
 
 ## Injected ground truth (authored, not synthesised)
 
@@ -93,5 +102,6 @@ legacy-unverified; require human-verified status.
 - doc-retirer must run in an isolated worktree for write retirements.
 - Invoke required Superpowers skills before task actions.
 - Never promote raw agent memory to instruction without evidence.
-- Every write must pass `agent-practice-docs check --strict` and reindex before it is
-  retrievable truth.
+- After editing indexed docs, run `agent-practice-docs reindex` and
+  `agent-practice-docs check --strict`. Fix new dangling references before
+  finishing.
