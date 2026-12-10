@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-13
+Last verified: 2026-12-09
 Kind: issue
 Level: I1
 ---
@@ -14,8 +14,11 @@ Level: I1
 - **Kind:** issue
 - **Status:** active
 - **Level:** I1
-- **Last verified:** 2026-11-13
+- **Last verified:** 2026-12-09
 - **Resolution:** Open
+- **Request type:** Feature request
+- **Request state:** Proposed
+- **Workflow:** train
 - **Severity:** High — production typeface train/eval not real end-to-end
 - **Affected version:** pdomain-ocr-trainer-spa master @ cutover 2026-07-21
 - **Read when:** working on former GH #14, M12, typeface kanban, or upstream
@@ -100,7 +103,10 @@ train/eval as incomplete and blocked on upstream contracts.
 
 ## Next steps
 
-1. Confirm scope against the [roadmap](../roadmap.md). The
+1. Confirm scope against the [roadmap](../roadmap.md). The owner question
+   is `trainer:q-classifier-package-scope` in the
+   [owner decisions record](2026-12-09-owner-decisions.md). Fix the apply
+   path first either way: [typeface apply](2026-12-09-typeface-apply-writes-wrong-file.md). The
    [M12 plan](../plans/2026-06-10-m12-typeface-classifier.md) preserves an
    earlier cross-repo proposal, not implementation authorization.
 2. Integrate real classifier dispatch only after its contract and package
@@ -113,6 +119,19 @@ train/eval as incomplete and blocked on upstream contracts.
 - SPA typeface kanban UI and API seams already present.
 - Recognition/detection training paths unrelated to typeface.
 - Former HF publish blocker (#13) is closed.
+
+## Work graph
+
+```yaml
+- id: trainer:req-m12-typeface-classifier
+  kind: request
+  links:
+    part_of: intake:req-pdomain-ocr-toolkit
+    originates_from: [trainer:obs-train-walkthrough]
+    blocked_by:
+      - target: trainer:q-classifier-package-scope
+        release_check: The owner has confirmed whether a typeface classifier is built and which package owns its runner contract.
+```
 
 ## Resolution
 

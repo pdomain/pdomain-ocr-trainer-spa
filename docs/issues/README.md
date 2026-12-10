@@ -86,7 +86,21 @@ Lead with the **smallest decisive evidence**, separate **observation** from
 - The milestone umbrella stays open until M12–M14 close. [M0–M14 umbrella](2026-07-21-gh-001-milestone-roadmap.md).
 - The toast hook is not mounted. The dock polls `GET /api/jobs`. [Jobs surfaces](2026-07-21-gh-025-unify-jobs-surfaces.md).
 - Publish workers, the `/settings` banner link, and the dock row target are on the [roadmap](../roadmap.md) and do not have their own issue files.
-- `NewRunPage` does not send `device`. The string-to-index mapping is undecided. Plan: [2026-07-14 review fixes](../plans/2026-07-14-review-fixes.md).
+- `NewRunPage` does not send `device`. The string-to-index mapping is undecided. Plan: [2026-07-14 review fixes](../plans/2026-07-14-review-fixes.md). Record: [run form device](2026-12-09-run-form-device.md).
+
+### Issue log of 2026-12-09
+
+The issue-log run of 2026-12-09 walked the train and check workflows and filed
+each gap. Each record links the parent request `intake:req-pdomain-ocr-toolkit`.
+Start with the [workflow review](2026-12-09-workflow-review.md) and the
+[owner decisions](2026-12-09-owner-decisions.md).
+
+- Check: [eval worker never scores](2026-12-09-eval-worker-never-scores.md), [eval cannot compare models](2026-12-09-eval-model-comparison.md).
+- Train, data: [typeface apply writes the wrong file](2026-12-09-typeface-apply-writes-wrong-file.md), [Hub dataset import unreachable](2026-12-09-hf-dataset-import-unreachable.md), [no synthetic or source datasets](2026-12-09-synthetic-and-source-datasets.md).
+- Train, UI: [navigation gaps](2026-12-09-train-workflow-navigation-gaps.md), [kanban staged moves lost](2026-12-09-kanban-staged-moves-lost.md), [jobs dock rows](2026-12-09-jobs-dock-row-mapping.md), [run detail hides failures](2026-12-09-run-detail-missing-failure-info.md), [raw and swallowed errors](2026-12-09-raw-and-swallowed-errors.md), [banner links](2026-12-09-banner-links-not-routes.md), [UI page review](2026-12-09-ui-page-review.md).
+- Train, other: [publish upload missing](2026-12-09-publish-upload-missing.md), [env flags unread](2026-12-09-env-flags-unread.md), [user guide missing](2026-12-09-user-guide-missing.md).
+- Agent interface: [agent control](2026-12-09-agent-control-interface.md), [openapi export](2026-12-09-openapi-export-missing-module.md).
+- Repo health: [docs drift](2026-12-09-docs-drift-after-december-rollout.md), [Sprawl accepted edges still warn](2026-12-09-sprawl-accepted-edges-still-warn.md), [Sprawl size and duplication](2026-12-09-sprawl-size-and-duplication.md), [test gaps](2026-12-09-test-gaps.md), [unmerged branches](2026-12-09-unmerged-branches.md).
 
 Resolved reports are deleted.
 

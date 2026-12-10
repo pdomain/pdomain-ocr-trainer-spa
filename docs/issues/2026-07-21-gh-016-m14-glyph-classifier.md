@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-13
+Last verified: 2026-12-09
 Kind: issue
 Level: I1
 ---
@@ -14,8 +14,11 @@ Level: I1
 - **Kind:** issue
 - **Status:** active
 - **Level:** I1
-- **Last verified:** 2026-11-13
+- **Last verified:** 2026-12-09
 - **Resolution:** Open
+- **Request type:** Feature request
+- **Request state:** Proposed
+- **Workflow:** train
 - **Severity:** High — glyph-classifier training not end-to-end
 - **Affected version:** pdomain-ocr-trainer-spa master @ cutover 2026-07-21
 - **Read when:** working on former GH #16, M14, glyph classifier training, or
@@ -94,7 +97,8 @@ dependency.
 ## Next steps
 
 1. Finish [M13](2026-07-21-gh-015-m13-glyph-eval-slicing.md).
-2. Confirm the owner's package scope and the required glyph contracts before
+2. Confirm the owner's package scope (`trainer:q-classifier-package-scope` in
+   the [owner decisions record](2026-12-09-owner-decisions.md)) and the required glyph contracts before
    scheduling upstream implementation.
 3. Implement SPA wiring + acceptance; then retire this issue.
 
@@ -105,6 +109,21 @@ dependency.
   is still the cast described on the roadmap.
 - The old `specs/19` body is a superseded stub. This issue and the roadmap are
   the glyph-classifier record.
+
+## Work graph
+
+```yaml
+- id: trainer:req-m14-glyph-classifier
+  kind: request
+  links:
+    part_of: intake:req-pdomain-ocr-toolkit
+    originates_from: [trainer:obs-train-walkthrough]
+    blocked_by:
+      - target: trainer:req-m13-glyph-eval-slicing
+        release_check: A recognition eval with slicing writes slices[] for every labelled feature.
+      - target: trainer:q-classifier-package-scope
+        release_check: The owner has confirmed whether a glyph classifier is built and which package owns it.
+```
 
 ## Resolution
 

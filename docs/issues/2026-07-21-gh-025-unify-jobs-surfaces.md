@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-13
+Last verified: 2026-12-09
 Kind: issue
 Level: I1
 ---
@@ -14,15 +14,18 @@ Level: I1
 - **Kind:** issue
 - **Status:** active
 - **Level:** I1
-- **Last verified:** 2026-11-13
+- **Last verified:** 2026-12-09
 - **Resolution:** Open
+- **Request type:** Bug
+- **Request state:** Proposed
+- **Workflow:** train
 - **Severity:** Medium — the toast hook is unmounted while the dock polls
 - **Affected version:** pdomain-ocr-trainer-spa master @ cutover 2026-07-21
 - **Read when:** working on former GH #25, jobs dock, SSE notifications, or
   AppShell job progress
 - **Search terms:** former GH #25, useNotificationStream, useTrainerJobs,
   jobs dock, SSE toasts, AppShell
-- **Relates to:** [roadmap](../roadmap.md)
+- **Relates to:** [roadmap](../roadmap.md), [jobs dock rows](2026-12-09-jobs-dock-row-mapping.md)
 
 ## Summary
 
@@ -52,7 +55,7 @@ Provenance: former GH #25. Still open on the
 
 ```text
 repo: pdomain/pdomain-ocr-trainer-spa
-surfaces: frontend/src/hooks/useNotificationStream.ts
+surfaces: frontend/src/lib/useNotificationStream.ts (moved from hooks/ in 6122cfd)
           frontend/src/shell/useTrainerJobs.ts
 origin: Track A / Milestone F (pdomain-ui adoption)
 ```
@@ -85,7 +88,8 @@ claim that terminal toasts already fire.
 
 ## Next steps
 
-1. Confirm the mount-or-remove decision.
+1. Confirm the mount-or-remove decision. It is `trainer:q-toast-hook` in
+   the [owner decisions record](2026-12-09-owner-decisions.md).
 2. Implement only that choice and verify its terminal-event behavior.
 3. Keep the polling dock and run-detail stream documented as separate paths.
 
@@ -94,6 +98,19 @@ claim that terminal toasts already fire.
 - Job execution itself (worker, API, SSE stream production).
 - AppShell layout and compute panel wiring outside the progress dual-path.
 - Profile / dataset / run CRUD unrelated to notification delivery.
+
+## Work graph
+
+```yaml
+- id: trainer:bug-toast-hook-unmounted
+  kind: request
+  links:
+    part_of: intake:req-pdomain-ocr-toolkit
+    originates_from: [trainer:obs-train-walkthrough]
+    blocked_by:
+      - target: trainer:q-toast-hook
+        release_check: The owner has chosen to mount or delete useNotificationStream.
+```
 
 ## Resolution
 
