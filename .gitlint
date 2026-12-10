@@ -1,0 +1,12 @@
+# gitlint keeps every default rule. This file only adds exceptions.
+
+[general]
+# Match regexes anywhere; the ^ anchor below still matches from the start.
+regex-style-search=true
+
+# agent-ops integrate writes one-line merge messages such as
+# "agent-ops: merge unit <name>". Without this, B6 (body-is-missing)
+# rejects them and every unit merge blocks.
+[ignore-by-title]
+regex=^agent-ops: merge unit
+ignore=B6
