@@ -186,7 +186,8 @@ test *args:
     # Isolate shared-path discovery from the owner's suite registry.
     suite_data="$(mktemp -d)"
     trap 'rm -rf "$suite_data"' EXIT
-    PD_SUITE_DATA_DIR="$suite_data" scripts/with-build-scratch uv run pytest tests/ -v -n auto --ignore=tests/e2e "$@"
+    COVERAGE_FILE="$suite_data/.coverage" PD_SUITE_DATA_DIR="$suite_data" \
+        scripts/with-build-scratch uv run pytest tests/ -v -n auto --ignore=tests/e2e "$@"
 
 test-slow:
     #!/usr/bin/env bash
