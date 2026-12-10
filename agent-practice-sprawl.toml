@@ -6,6 +6,10 @@ tests = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*
 generated = ["docs/**/templates/**", ".agent-practice-sprawl/rules/**"]
 vendor = []
 
+[graph]
+# build_hooks/spa_check.py is a standalone script run by path, not an importable package.
+loose = ["build_hooks/*.py"]
+
 [hygiene]
 require_files = ["AGENTS.md"]
 pytest_timeout = true
