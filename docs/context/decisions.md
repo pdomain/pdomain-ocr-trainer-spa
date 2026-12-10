@@ -216,6 +216,7 @@ remain live. No unresolved feature was declared implemented by this migration.
 - Outcome: the issue log landed in `d339120` and grooming landed in
   `905a594`. Both are in the overnight run's integration history.
 - Superseded by: the [December issue log](../issues/README.md#issue-log-of-2026-12-09)
+- Removal commit: `6fc79b3046351ee2b720b1f1b9717fde0e2850f6`
 - Rationale kept: the issue index records the workflow scope, which reports own
   each fix, and what must happen before work can start. Recover the pilot
   plan with `git show 0a2c314:docs/plans/2026-12-07-issue-log-run.md`.
