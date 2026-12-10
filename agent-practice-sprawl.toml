@@ -48,11 +48,31 @@ capabilities = []
 consumers = []
 
 [[module]]
+name = "tests.pdomain_ocr_trainer_spa.domain.datasets"
+paths = []
+tests = ["tests/unit/domain/test_datasets.py", "tests/unit/domain/test_labeler_export.py"]
+budget_lines = 788
+reason = "Split from tests.pdomain_ocr_trainer_spa.domain 2026-12-09: 685 test lines plus 15%; the three parts share the old 1752-line budget."
+owns = "Tests the pdomain_ocr_trainer_spa.domain.datasets module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa.domain.training"
+paths = []
+tests = ["tests/unit/domain/test_runs.py", "tests/unit/domain/test_eval.py", "tests/unit/domain/test_models.py", "tests/unit/domain/test_training_defaults.py"]
+budget_lines = 725
+reason = "Split from tests.pdomain_ocr_trainer_spa.domain 2026-12-09: 631 test lines plus 15%; the three parts share the old 1752-line budget."
+owns = "Tests the pdomain_ocr_trainer_spa.domain.training module."
+capabilities = []
+consumers = []
+
+[[module]]
 name = "tests.pdomain_ocr_trainer_spa.domain"
 paths = []
 tests = ["tests/unit/domain/**"]
-budget_lines = 1752
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+budget_lines = 239
+reason = "Split 2026-12-09: 207 test lines plus 15%; the three parts share the old 1752-line budget."
 owns = "Tests the pdomain_ocr_trainer_spa.domain module."
 capabilities = []
 consumers = []
@@ -207,16 +227,34 @@ budget_lines = 375
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
 owns = "Defines shared application state, models, errors and enums."
 capabilities = ["network"]
-consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.middleware", "pdomain_ocr_trainer_spa.training", "pdomain_ocr_trainer_spa.worker"]
+consumers = ["pdomain_ocr_trainer_spa", "pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.domain.datasets", "pdomain_ocr_trainer_spa.domain.training", "pdomain_ocr_trainer_spa.middleware", "pdomain_ocr_trainer_spa.training", "pdomain_ocr_trainer_spa.worker"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.domain.datasets"
+paths = ["src/pdomain_ocr_trainer_spa/domain/datasets.py", "src/pdomain_ocr_trainer_spa/domain/labeler_export.py"]
+budget_lines = 772
+reason = "Split from pdomain_ocr_trainer_spa.domain 2026-12-09: 671 source lines plus 15%; the three parts share the old 2429-line budget."
+owns = "Implements the dataset kanban for recognition and detection chips and reads labeler exports."
+capabilities = []
+consumers = ["pdomain_ocr_trainer_spa.api"]
+
+[[module]]
+name = "pdomain_ocr_trainer_spa.domain.training"
+paths = ["src/pdomain_ocr_trainer_spa/domain/runs.py", "src/pdomain_ocr_trainer_spa/domain/eval.py", "src/pdomain_ocr_trainer_spa/domain/models.py", "src/pdomain_ocr_trainer_spa/domain/training_defaults.py"]
+budget_lines = 1106
+reason = "Split from pdomain_ocr_trainer_spa.domain 2026-12-09: 962 source lines plus 15%; the three parts share the old 2429-line budget."
+owns = "Implements training runs, evaluation, trained models and per-profile training defaults."
+capabilities = []
+consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
 
 [[module]]
 name = "pdomain_ocr_trainer_spa.domain"
 paths = ["src/pdomain_ocr_trainer_spa/domain/**"]
-budget_lines = 2429
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
-owns = "Implements trainer operations for datasets, profiles, runs, evaluation and publication."
+budget_lines = 551
+reason = "Split 2026-12-09: 479 source lines plus 15%; the three parts share the old 2429-line budget."
+owns = "Implements training profiles, Hugging Face publish checks and environment banners."
 capabilities = []
-consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core"]
+consumers = ["pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.domain.datasets", "pdomain_ocr_trainer_spa.domain.training"]
 
 [[module]]
 name = "pdomain_ocr_trainer_spa.middleware"
@@ -252,7 +290,7 @@ budget_lines = 374
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
 owns = "Loads settings and assembles and starts the trainer application."
 capabilities = ["network"]
-consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.training"]
+consumers = ["pdomain_ocr_trainer_spa.adapters", "pdomain_ocr_trainer_spa.api", "pdomain_ocr_trainer_spa.core", "pdomain_ocr_trainer_spa.domain", "pdomain_ocr_trainer_spa.domain.datasets", "pdomain_ocr_trainer_spa.domain.training", "pdomain_ocr_trainer_spa.training"]
 
 [[module]]
 name = "unassigned"
@@ -314,3 +352,13 @@ since = 2026-12-03
 edge = "frontend.stores -> frontend.api : frontend/src/api/index.ts"
 reason = "declared public entry point of the target module"
 since = 2026-12-03
+
+[[exception]]
+edge = "pdomain_ocr_trainer_spa.domain.datasets -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py"
+reason = "Split-crossing edge from the 2026-12-09 domain split: dataset operations read training profiles, which stay in the parent. Owner to review."
+since = 2026-12-10
+
+[[exception]]
+edge = "pdomain_ocr_trainer_spa.domain.training -> pdomain_ocr_trainer_spa.domain : src/pdomain_ocr_trainer_spa/domain/profiles.py"
+reason = "Split-crossing edge from the 2026-12-09 domain split: training runs and defaults read training profiles, which stay in the parent. Owner to review."
+since = 2026-12-10
