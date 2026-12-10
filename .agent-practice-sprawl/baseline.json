@@ -394,6 +394,21 @@
       "tests.frontend.api::clusters": {
         "value": 0
       },
+      "tests.frontend.components::clusters": {
+        "value": 0
+      },
+      "tests.frontend.lib::clusters": {
+        "value": 0
+      },
+      "tests.frontend.pages::clusters": {
+        "value": 0
+      },
+      "tests.frontend.shell::clusters": {
+        "value": 0
+      },
+      "tests.frontend.stores::clusters": {
+        "value": 0
+      },
       "tests.frontend::clusters": {
         "value": 0
       },

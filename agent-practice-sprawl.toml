@@ -14,15 +14,65 @@ max_unpushed_commits = 30
 [[module]]
 name = "tests"
 paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
-budget_lines = 81
-reason = "Lowered 2026-12-10 after splitting its files into per-package test modules: 70 test lines (conftest.py and package markers) plus 15%."
+budget_lines = 65
+reason = "Lowered 2026-12-10 after splitting its files into per-package test modules: 56 test lines (conftest.py and package markers) plus 15%."
+
+[[module]]
+name = "tests.frontend.components"
+paths = []
+tests = ["frontend/src/components/**"]
+budget_lines = 602
+reason = "Split from tests.frontend 2026-12-10: 523 test lines plus 15%."
+owns = "Tests the frontend.components module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.lib"
+paths = []
+tests = ["frontend/src/lib/**"]
+budget_lines = 295
+reason = "Split from tests.frontend 2026-12-10: 256 test lines plus 15%."
+owns = "Tests the frontend.lib module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.pages"
+paths = []
+tests = ["frontend/src/pages/**"]
+budget_lines = 1893
+reason = "Split from tests.frontend 2026-12-10: 1646 test lines plus 15%."
+owns = "Tests the frontend.pages module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.shell"
+paths = []
+tests = ["frontend/src/shell/**"]
+budget_lines = 363
+reason = "Split from tests.frontend 2026-12-10: 315 test lines plus 15%."
+owns = "Tests the frontend.shell module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.stores"
+paths = []
+tests = ["frontend/src/stores/**"]
+budget_lines = 303
+reason = "Split from tests.frontend 2026-12-10: 263 test lines plus 15%."
+owns = "Tests the frontend.stores module."
+capabilities = []
+consumers = []
 
 [[module]]
 name = "tests.frontend"
 paths = []
-tests = ["frontend/src/lib/**", "frontend/src/pages/**", "frontend/src/shell/**", "frontend/src/stores/**", "frontend/src/App.test.tsx", "frontend/src/components/BannerStack.test.tsx", "frontend/src/components/HotkeyHelpDialog.test.tsx", "frontend/src/components/LogViewer.test.tsx", "frontend/src/components/LossChart.test.tsx", "frontend/src/components/ProfileEditDialog.test.tsx", "frontend/src/components/PublishDialog.test.tsx", "frontend/src/components/RunArgsEditor.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
-budget_lines = 3549
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
+tests = ["frontend/src/App.test.tsx", "frontend/src/test/tokensSmokeTest.test.ts"]
+budget_lines = 112
+reason = "Split 2026-12-10 into per-area test modules: 97 test lines plus 15%."
 owns = "Tests the frontend module."
 capabilities = []
 consumers = []
