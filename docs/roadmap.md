@@ -187,6 +187,30 @@ There is no generated TypeScript client.
 
 Do not treat the target as a gate.
 
+#### Frontend module charters wait on the owner
+
+The [module-boundary redesign](plans/2026-12-02-module-boundary-redesign.md)
+code is on master. Each frontend module has a public `index.ts`. Three
+decisions remain, and only the owner makes them:
+
+- Set `may_import` and `public` on each frontend charter in
+  `agent-practice-sprawl.toml`, then run `agent-practice-sprawl rules generate`.
+  This is plan step 2.
+- Accept the 11 `[[exception]]` entries dated 2026-12-03 as one set with
+  `agent-practice-sprawl accept exceptions`. This is plan step 8. Until then,
+  Sprawl reports them as fails in observe mode.
+- Fill the ten empty `owns` statements: `build_hooks`, `scripts`, the
+  package root, `adapters`, `api`, `core`, `domain`, `middleware`, `training`,
+  and `worker`.
+
+The proposed values are in the owner decision packet
+`/mnt/work/projects/pdomain/docs/coordination/2026-12-05-resume/decisions/rs-trainer.md`.
+Agents must not write these approvals.
+
+An optional cleanup can follow. Several pages and components import from
+`../api` on more than one line, for example `EvalFormPage.tsx` with six.
+Merging them is cosmetic.
+
 ### Deferred until there is a concrete need
 
 - Revisit the 50,000-event `progress.jsonl` cap only if a real run reaches it.

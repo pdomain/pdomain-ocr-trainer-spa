@@ -187,3 +187,25 @@ records all twenty deleted stub paths, replacement architecture, evidence and
 recovery commits. The earlier entries above remain historical evidence.
 Spec 13 remains active test input; both partial plans and the owner decisions
 remain live. No unresolved feature was declared implemented by this migration.
+
+### 2026-12-09 Retired: the four module-boundary session handoffs
+
+- Old paths:
+  - `docs/handoff/2026-12-03-131010-frontend-module-boundaries.md`
+  - `docs/handoff/2026-12-06-014950-trainer-owner-decisions.md`
+  - `docs/handoff/2026-12-06-025207-trainer-owner-approval.md`
+  - `docs/handoff/2026-12-06-124755-trainer-close-up.md`
+- Outcome: superseded. The redesign code is on master, the scratch worktree
+  hook is on master, and the pytest timeout finding is fixed by `6107860`. The
+  handoffs' resume steps all wait on the owner decisions below.
+- Superseded by: the roadmap entry "Frontend module charters wait on the owner"
+  in [docs/roadmap.md](../roadmap.md)
+- Removal commit: (fill after commit)
+- Rationale kept: the [redesign plan](../plans/2026-12-02-module-boundary-redesign.md)
+  and the roadmap entry. The handoffs came from branch
+  `refactor/module-boundaries`, except the 2026-12-06-014950 one, which was
+  untracked in its worktree. Read them at `ef191a0`, `618eb0a`, `64547c6`, and
+  `bc08c20`, for example
+  `git show bc08c20:docs/handoff/2026-12-06-014950-trainer-owner-decisions.md`.
+- Remaining work: the three owner decisions on the roadmap, plus the optional
+  merge of duplicate `../api` imports.

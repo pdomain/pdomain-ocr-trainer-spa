@@ -78,6 +78,10 @@ trainer, MPS guidance, labeler deep links, and PageRecord exchange.
   `docs/ROADMAP.md` keeps that classifier out until the owner confirms the
   scope. If it is built, it is a separate model package. Do not start it now.
   Details are on the [roadmap](../roadmap.md).
+- **Frontend module charters.** The `may_import` and `public` keys, the 11
+  public-entry Sprawl exceptions, and ten empty `owns` statements wait on the
+  owner. Agents must not write them. Details are on the
+  [roadmap](../roadmap.md).
 
 Standing open work lives only in [docs/roadmap.md](../roadmap.md).
 
