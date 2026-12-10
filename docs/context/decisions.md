@@ -221,3 +221,7 @@ remain live. No unresolved feature was declared implemented by this migration.
   each fix, and what must happen before work can start. Recover the pilot
   plan with `git show 0a2c314:docs/plans/2026-12-07-issue-log-run.md`.
 - Remaining work: the issues and dependencies in that index.
+
+### 2026-12-10 Retired: overnight run plan, never committed
+
+- `docs/plans/2026-12-10-overnight-run.md` planned run r-20261209-2222-ca2c; it was never committed and was deleted after the run's units landed (issue-log-land `9ed49ee`, groom `0a2c314`, docs-retire `ad3c123`, sprawl splits `f577158`, `cf22649`, `f73fa05`).
