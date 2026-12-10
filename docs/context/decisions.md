@@ -200,7 +200,7 @@ remain live. No unresolved feature was declared implemented by this migration.
   handoffs' resume steps all wait on the owner decisions below.
 - Superseded by: the roadmap entry "Frontend module charters wait on the owner"
   in [docs/roadmap.md](../roadmap.md)
-- Removal commit: (fill after commit)
+- Removal commit: `67c0fb2781e6ca9c81567ae5d6d9619dfece0b09`
 - Rationale kept: the [redesign plan](../plans/2026-12-02-module-boundary-redesign.md)
   and the roadmap entry. The handoffs came from branch
   `refactor/module-boundaries`, except the 2026-12-06-014950 one, which was
