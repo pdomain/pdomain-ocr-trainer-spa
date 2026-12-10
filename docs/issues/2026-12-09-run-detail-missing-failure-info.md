@@ -78,7 +78,7 @@ frontend/src/pages/RunDetailPage.tsx:33-52 (replay), :100-117 (cancel), :179 (ch
   kind: request
   links:
     part_of: intake:req-pdomain-ocr-toolkit
-    originates_from: [trainer:obs-train-walkthrough]
+    originates_from: [trainer:obs-train-walkthrough, trainer:obs-check-walkthrough]
 ```
 
 ## Resolution

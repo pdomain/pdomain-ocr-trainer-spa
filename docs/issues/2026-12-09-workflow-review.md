@@ -78,7 +78,7 @@ Green CI did not catch the breaks: [test gaps](2026-12-09-test-gaps.md).
 | Step | What the person does | Where it breaks |
 | --- | --- | --- |
 | 1 | Open `/eval` from the rail, or "Open Eval" on run or model detail. | Works. |
-| 2 | Pick profile, model and validation source. | Task is fixed to recognition; validation is "Local" or free text: [eval comparison](2026-12-09-eval-model-comparison.md). |
+| 2 | Pick profile, model and validation source. | Detection and recognition are selectable. Validation is "Local" or free text: [eval comparison](2026-12-09-eval-model-comparison.md). |
 | 3 | Submit. The app opens `/runs/:id`. | The worker raises before scoring, for every task: [eval worker](2026-12-09-eval-worker-never-scores.md). No link to the result: [navigation gaps](2026-12-09-train-workflow-navigation-gaps.md). |
 | 4 | Open `/eval/:runId/result` by URL. | Shows "has not finished yet" forever for a failed eval: [UI page review](2026-12-09-ui-page-review.md). |
 | 5 | Read slices and per-class results. | Slices are not carried from the worker: [M13](2026-07-21-gh-015-m13-glyph-eval-slicing.md). Per-class typeface metrics are stored but not shown: [M12](2026-07-21-gh-014-m12-typeface-classifier.md). |
@@ -91,7 +91,7 @@ No supported interface exists for either workflow. Details are in
 
 | Workflow | Agent path today | Supported? |
 | --- | --- | --- |
-| Train | Raw HTTP: `POST /api/profiles`, `POST .../datasets/{task}/scan` and `/apply`, `PUT .../training-defaults/{task}`, `POST /api/runs`, `GET /api/jobs/{job_id}/events`, `GET /api/models`. The schema is at `/openapi.json` while the app runs. | No. No control CLI, no guide, no revision check on edits, no request IDs on writes. The `openapi-export` recipe is broken: [openapi export](2026-12-09-openapi-export-missing-module.md). |
+| Train | Raw HTTP: `POST /api/profiles`, `POST .../datasets/{task}/scan` and `/apply`, `PUT .../training-defaults/{task}`, `POST /api/runs`, `GET /api/jobs/{job_id}/events`, `GET /api/models`. The schema is at `/openapi.json` while the app runs. | No. No control CLI, no guide, no revision check on edits, and no replay-safe write IDs. The `openapi-export` recipe is broken: [openapi export](2026-12-09-openapi-export-missing-module.md). |
 | Check | Raw HTTP: `POST /api/eval`, then `GET /api/eval/{run_id}/result`. | No. The same gaps, and every eval fails. |
 | Agent-interface | `specs/13-driver-contract.md` lists test ids for a browser driver, but its test greps source and no driver exists. | No. The 2026-12-02 design plans `pdomain-ocr-trainer-control`; its shared modules are unreleased on pdomain-ops branch `feat/agent-control`. |
 
@@ -113,7 +113,7 @@ The linked records. In order of what unblocks most:
 ## Next steps
 
 1. Owner answers the open questions in [owner decisions](2026-12-09-owner-decisions.md).
-2. The groom unit of this run dedupes and orders these records.
+2. Check the [issue index](README.md#backlog-readiness) for prerequisites and release checks.
 
 ## What is NOT broken (to scope the fix)
 

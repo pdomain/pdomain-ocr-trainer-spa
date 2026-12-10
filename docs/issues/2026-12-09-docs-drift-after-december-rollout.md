@@ -54,8 +54,8 @@ Each statement was read on 2026-12-09.
 | `docs/roadmap.md`, "Frontend module charters wait on the owner" | Three decisions remain, and only the owner makes them | Applied in `671222c` on 2026-12-09 |
 | `docs/context/intent-map.md`, "Needs owner decision" | Frontend module charters wait on the owner | Same |
 | `docs/plans/2026-12-02-module-boundary-redesign.md` | `Status: proposed` | Code on master; steps 2 and 8 applied in `671222c` |
-| `docs/roadmap.md`, `docs/architecture/runs-and-evaluation.md`, `docs/architecture/trainer-workflows.md`, `docs/issues/2026-07-21-gh-015-m13-glyph-eval-slicing.md` | The lock resolves `pdomain-ocr-training` 0.3.0 | 0.4.2 |
-| `docs/issues/2026-07-21-gh-025-unify-jobs-surfaces.md`, `docs/architecture/shell-and-jobs.md` | `frontend/src/hooks/useNotificationStream.ts` | `frontend/src/lib/useNotificationStream.ts` after commit `6122cfd` merged hooks into lib |
+| `docs/roadmap.md`, `docs/architecture/runs-and-evaluation.md`, `docs/architecture/trainer-workflows.md` | The lock resolves `pdomain-ocr-training` 0.3.0 | 0.4.2 |
+| `docs/architecture/shell-and-jobs.md` | `frontend/src/hooks/useNotificationStream.ts` | `frontend/src/lib/useNotificationStream.ts` after commit `6122cfd` merged hooks into lib |
 | `docs/roadmap.md`, "Work that belongs in other repositories" | `pdomain-ocr-training` 0.2.1 has the glyph fields | True, and 0.4.2 also has them |
 | `src/pdomain_ocr_trainer_spa/worker/evaluate.py:31` comment | `GlyphAnnotations` lives in `pdomain-book-tools` | It lives in `pdomain-book-contracts` (roadmap) |
 | `docs/plans/2026-06-10-m12-typeface-classifier.md` | `<profile>/typeface/` | `typeface-classification/` (already noted in the roadmap) |

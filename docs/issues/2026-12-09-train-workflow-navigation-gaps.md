@@ -92,7 +92,7 @@ Read from source on 2026-12-09 by an Explore review and spot-checked by grep.
   kind: request
   links:
     part_of: intake:req-pdomain-ocr-toolkit
-    originates_from: [trainer:obs-train-walkthrough]
+    originates_from: [trainer:obs-train-walkthrough, trainer:obs-check-walkthrough]
 ```
 
 ## Resolution

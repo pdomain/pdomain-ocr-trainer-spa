@@ -125,9 +125,17 @@ superseded spec stub.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-check-walkthrough]
+- id: trainer:task-deliver-glyph-slices
+  kind: task
+  state: open
+  check: >-
+    A recognition eval writes slices[] for every annotated feature. The table sorts by absolute CER delta and flags fewer than 30 positive samples as low support.
+  links:
+    part_of: trainer:req-m13-glyph-eval-slicing
     blocked_by:
-      - target: trainer:bug-eval-worker-raises
-        release_check: _build_runner builds LocalEvalRunner and a recognition eval writes a result file.
+      - target: trainer:task-prove-production-eval
+        release_check: >-
+          The production recognition worker writes a readable result file.
 ```
 
 ## Resolution

@@ -56,7 +56,8 @@ frontend/src/pages/*.tsx, frontend/src/shell/, frontend/src/components/ at maste
 - Run detail hides failures: [run detail](2026-12-09-run-detail-missing-failure-info.md).
 - Dock rows: [jobs dock](2026-12-09-jobs-dock-row-mapping.md). Toasts: [Jobs surfaces](2026-07-21-gh-025-unify-jobs-surfaces.md).
 - Banner links: [banner links](2026-12-09-banner-links-not-routes.md).
-- Eval form task and validation set: [eval comparison](2026-12-09-eval-model-comparison.md).
+- Eval validation source and comparison: [eval comparison](2026-12-09-eval-model-comparison.md).
+- Typeface scoring and class metrics: [M12](2026-07-21-gh-014-m12-typeface-classifier.md).
 - Publish always fails: [publish](2026-12-09-publish-upload-missing.md).
 
 ### Shell

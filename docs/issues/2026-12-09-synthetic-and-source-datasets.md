@@ -80,9 +80,17 @@ grep -rn -i 'synth\|source_data' src frontend/src: no dataset-building code (202
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-receive-mixed-dataset
+  kind: task
+  state: open
+  check: >-
+    A training profile can select a dataset containing labels, synthetic data and source pages through the agreed handoff.
+  links:
+    part_of: trainer:req-synth-source-datasets
     blocked_by:
       - target: trainer:q-dataset-sources-home
-        release_check: The owner has named the repo that builds mixed datasets and how the trainer receives them.
+        release_check: >-
+          The owner names the repo that builds mixed datasets and how the trainer receives them.
 ```
 
 ## Resolution
