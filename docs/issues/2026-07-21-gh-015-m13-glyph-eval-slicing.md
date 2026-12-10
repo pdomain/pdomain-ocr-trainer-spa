@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-13
+Last verified: 2026-12-09
 Kind: issue
 Level: I1
 ---
@@ -14,8 +14,11 @@ Level: I1
 - **Kind:** issue
 - **Status:** active
 - **Level:** I1
-- **Last verified:** 2026-11-13
+- **Last verified:** 2026-12-09
 - **Resolution:** Open
+- **Request type:** Feature request
+- **Request state:** Proposed
+- **Workflow:** check
 - **Severity:** Medium — glyph eval metrics lack annotation-keyed slices
 - **Affected version:** pdomain-ocr-trainer-spa master @ cutover 2026-07-21
 - **Read when:** working on former GH #15, M13, GlyphAnnotations, or eval
@@ -72,9 +75,14 @@ against installed `pdomain-ocr-training` 0.2.1, which already has
 `tests/unit/worker/test_evaluate.py`
 `test_build_runner_surfaces_upstream_gap` locks the raise.
 
-The current lock resolves `pdomain-ocr-training` 0.3.0. Its installed
-recognition config and backend retain those glyph fields and slice support;
-the local worker adapter and result transport remain the missing path.
+On 2026-12-09 the lock resolves `pdomain-ocr-training` 0.4.2, not 0.3.0.
+Its installed `protocols.py:387-388` still has `glyph_annotations_path` and
+`slice_glyph_features`, and `local_eval.py:258` has `LocalEvalRunner`. The
+local worker adapter and result transport remain the missing path.
+
+The raise itself blocks every task, not only slicing. It now has its own
+record, [eval worker never scores](2026-12-09-eval-worker-never-scores.md),
+which this milestone waits on.
 
 ### 3. Spec authority
 
@@ -108,6 +116,27 @@ superseded spec stub.
   before any real score, including detection and recognition.
 - Typeface per-class metrics (M12 SPA) are a separate slice dimension.
 - Former #13 HF publish blocker is closed.
+
+## Work graph
+
+```yaml
+- id: trainer:req-m13-glyph-eval-slicing
+  kind: request
+  links:
+    part_of: intake:req-pdomain-ocr-toolkit
+    originates_from: [trainer:obs-check-walkthrough]
+- id: trainer:task-deliver-glyph-slices
+  kind: task
+  state: open
+  check: >-
+    A recognition eval writes slices[] for every annotated feature. The table sorts by absolute CER delta and flags fewer than 30 positive samples as low support.
+  links:
+    part_of: trainer:req-m13-glyph-eval-slicing
+    blocked_by:
+      - target: trainer:task-prove-production-eval
+        release_check: >-
+          The production recognition worker writes a readable result file.
+```
 
 ## Resolution
 

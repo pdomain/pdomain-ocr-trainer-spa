@@ -209,3 +209,19 @@ remain live. No unresolved feature was declared implemented by this migration.
   `git show bc08c20:docs/handoff/2026-12-06-014950-trainer-owner-decisions.md`.
 - Remaining work: the three owner decisions on the roadmap, plus the optional
   merge of duplicate `../api` imports.
+
+### 2026-12-09 Retired: trainer issue-log pilot plan
+
+- Old path: `docs/plans/2026-12-07-issue-log-run.md`
+- Outcome: the issue log landed in `d339120` and grooming landed in
+  `905a594`. Both are in the overnight run's integration history.
+- Superseded by: the [December issue log](../issues/README.md#issue-log-of-2026-12-09)
+- Removal commit: `6fc79b3046351ee2b720b1f1b9717fde0e2850f6`
+- Rationale kept: the issue index records the workflow scope, which reports own
+  each fix, and what must happen before work can start. Recover the pilot
+  plan with `git show 0a2c314:docs/plans/2026-12-07-issue-log-run.md`.
+- Remaining work: the issues and dependencies in that index.
+
+### 2026-12-10 Retired: overnight run plan, never committed
+
+- `docs/plans/2026-12-10-overnight-run.md` planned run r-20261209-2222-ca2c; it was never committed and was deleted after the run's units landed (issue-log-land `9ed49ee`, groom `0a2c314`, docs-retire `ad3c123`, sprawl splits `f577158`, `cf22649`, `f73fa05`).

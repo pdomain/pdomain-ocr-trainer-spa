@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-13
+Last verified: 2026-12-09
 Kind: issue
 Level: I1
 ---
@@ -14,8 +14,11 @@ Level: I1
 - **Kind:** issue
 - **Status:** active
 - **Level:** I1
-- **Last verified:** 2026-11-13
+- **Last verified:** 2026-12-09
 - **Resolution:** Open
+- **Request type:** Feature request
+- **Request state:** Proposed
+- **Workflow:** train
 - **Severity:** High — production typeface train/eval not real end-to-end
 - **Affected version:** pdomain-ocr-trainer-spa master @ cutover 2026-07-21
 - **Read when:** working on former GH #14, M12, typeface kanban, or upstream
@@ -100,7 +103,10 @@ train/eval as incomplete and blocked on upstream contracts.
 
 ## Next steps
 
-1. Confirm scope against the [roadmap](../roadmap.md). The
+1. Confirm scope against the [roadmap](../roadmap.md). The owner question
+   is `trainer:q-classifier-package-scope` in the
+   [owner decisions record](2026-12-09-owner-decisions.md). Fix the apply
+   path first either way: [typeface apply](2026-12-09-typeface-apply-writes-wrong-file.md). The
    [M12 plan](../plans/2026-06-10-m12-typeface-classifier.md) preserves an
    earlier cross-repo proposal, not implementation authorization.
 2. Integrate real classifier dispatch only after its contract and package
@@ -113,6 +119,47 @@ train/eval as incomplete and blocked on upstream contracts.
 - SPA typeface kanban UI and API seams already present.
 - Recognition/detection training paths unrelated to typeface.
 - Former HF publish blocker (#13) is closed.
+
+## Work graph
+
+```yaml
+- id: trainer:req-m12-typeface-classifier
+  kind: request
+  links:
+    part_of: intake:req-pdomain-ocr-toolkit
+    originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-integrate-typeface-runner
+  kind: task
+  state: open
+  check: >-
+    The SPA constructs the approved typeface runner through its typed contract and can train a typeface-classification/v1 dataset.
+  links:
+    part_of: trainer:req-m12-typeface-classifier
+    blocked_by:
+      - target: trainer:q-classifier-package-scope
+        release_check: >-
+          The owner confirms that a typeface classifier should be built and names the package that owns its runner contract.
+- id: trainer:task-prove-typeface-round-trip
+  kind: task
+  state: open
+  check: >-
+    An authorized typeface-classification/v1 run goes from ingest to training and eval, shows per-class results and meets the recorded publishing acceptance.
+  links:
+    part_of: trainer:req-m12-typeface-classifier
+    blocked_by:
+      - target: trainer:task-integrate-typeface-runner
+        release_check: >-
+          Production typeface training uses the approved runner contract.
+      - target: trainer:task-prove-production-eval
+        release_check: >-
+          The production eval worker can write results. Typeface scoring still needs the approved classifier contract.
+      - target: trainer:task-persist-typeface-apply
+        release_check: >-
+          Apply updates metadata.jsonl and the training reader sees the changed split after board reload.
+      - target: trainer:task-publish-upload
+        release_check: >-
+          A model can be published through the authorized path, or the owner explicitly revises M12 publish acceptance.
+```
 
 ## Resolution
 
