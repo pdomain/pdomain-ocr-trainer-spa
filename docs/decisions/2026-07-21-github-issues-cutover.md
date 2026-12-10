@@ -2,7 +2,7 @@
 Status: active
 Owner: CT
 Created: 2026-07-21
-Last verified: 2026-11-07
+Last verified: 2026-12-09
 Kind: decision
 ---
 
@@ -17,9 +17,9 @@ Kind: decision
 - **Search terms:** GitHub issues cutover, migration, delete issues, tombstone,
   former GH, issue archive, docs/issues, roadmap
 
-This repository does not use GitHub Issues for planning. Open work lives in
-[`docs/roadmap.md`](../roadmap.md). Evidence-bearing defects use
-[`docs/issues/`](../issues/README.md). The GitHub Issues **feature stays
+The [roadmap](../roadmap.md) tracks open product and milestone work. The
+[issue index](../issues/README.md) lists reports with evidence and records how
+their fixes depend on each other. The GitHub Issues **feature stays
 enabled** so the repo can accept issues later if needed, but the remote tracker
 is intended to hold **zero** issues after deletion. Former issue text is
 recoverable from Git history only.
@@ -59,9 +59,8 @@ used by `pdomain-ocr-cli` and `pdomain-ocr-simple-gui`.
    milestone work. Tags like `former GH #25` are provenance only.
 3. **Use `docs/issues/`** for governed issue reports (template:
    `docs/issues/TEMPLATE.md`). **Every open** former GitHub issue has an
-   individual file (#1, #14, #15, #16, #25). Closed issues are not recreated as
-   live files; they remain in the archive tombstone and the roadmap shipped
-   ledger.
+   individual file (#1, #14, #15, #16, #25). Git history preserves the closed
+   issue bodies and the roadmap's former shipped ledger.
 4. **Do not file routine backlog on GitHub Issues** for this repo. If one is
    filed by mistake, move it into the roadmap or a governed report and delete
    the GitHub issue—or keep it only after an owner decision to resume GitHub
@@ -77,19 +76,18 @@ used by `pdomain-ocr-cli` and `pdomain-ocr-simple-gui`.
 
 ## Consequences
 
-Rechecked on 2026-11-07: Git history contains the archive-add commit below
-and removal commit `8c0e781`. GitHub reports the Issues feature enabled and
-zero issues. All five local reports remain. The roadmap now lists remaining
-work without the former Now, Next, Later, or shipped sections; those labels
-in the cutover tables describe the layout at cutover.
+On 2026-12-09, `gh repo view --json hasIssuesEnabled` returned `true`, and
+`gh issue list --state all` returned an empty list. All five local reports,
+the archive-add commit, and removal commit `8c0e781` are still available.
+The roadmap lists remaining work. The cutover tables preserve the former
+Now, Next, Later, and shipped labels.
 
-- Former issue URLs under
-  `github.com/pdomain/pdomain-ocr-trainer-spa/issues/N` no longer resolve
-  (issues were deleted, not merely closed).
+- GitHub deleted the former issues. A fresh lookup for issue #25 returned
+  no issue on 2026-12-09.
 - Agents and humans plan from the roadmap, intent map, architecture docs, and
   governed issue reports.
-- Milestone design remains in `specs/` and plans; the cutover does not rewrite
-  those sources.
+- The cutover preserved the milestone specs and plans as they stood in July.
+  See the November clarification below for the current design sources.
 - The Issues tab can appear empty; that is intentional after deletion.
 
 ## Supersedes / Superseded-by
@@ -106,7 +104,7 @@ supersede `docs/roadmap.md`, `specs/`, or architecture docs.
 | #15 | open | [gh-015](../issues/2026-07-21-gh-015-m13-glyph-eval-slicing.md) + roadmap Next |
 | #16 | open | [gh-016](../issues/2026-07-21-gh-016-m14-glyph-classifier.md) + roadmap Later |
 | #25 | open | [gh-025](../issues/2026-07-21-gh-025-unify-jobs-surfaces.md) + roadmap Now |
-| #2–#13, #17–#19, #21, #24 | closed | Shipped rows in roadmap + full bodies in archive tombstone |
+| #2–#13, #17–#19, #21, #24 | closed | Former roadmap shipped rows + full bodies in the Git archive |
 
 ## 2026-11-13 clarification: current design authority
 
