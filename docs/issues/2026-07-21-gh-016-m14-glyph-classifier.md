@@ -118,11 +118,20 @@ dependency.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-integrate-glyph-classifier
+  kind: task
+  state: open
+  check: >-
+    The approved classifier contract supports glyph kanban, training defaults and run creation with the agreed package ownership.
+  links:
+    part_of: trainer:req-m14-glyph-classifier
     blocked_by:
-      - target: trainer:req-m13-glyph-eval-slicing
-        release_check: A recognition eval with slicing writes slices[] for every labelled feature.
+      - target: trainer:task-deliver-glyph-slices
+        release_check: >-
+          A recognition eval with slicing writes slices[] for every labelled feature.
       - target: trainer:q-classifier-package-scope
-        release_check: The owner has confirmed whether a glyph classifier is built and which package owns it.
+        release_check: >-
+          The owner confirms that a glyph classifier should be built and names the package that owns it.
 ```
 
 ## Resolution

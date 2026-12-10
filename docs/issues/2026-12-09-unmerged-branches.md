@@ -7,7 +7,7 @@ Kind: issue
 Level: I2
 ---
 
-# The trainer has no unmerged branches; three merged ones can go after this run
+# The trainer’s unmerged branches contain the active issue-log work
 
 ## Agent Index
 
@@ -19,7 +19,7 @@ Level: I2
 - **Request type:** Investigation
 - **Request state:** Proposed
 - **Workflow:** repo-health
-- **Severity:** Low — nothing would be lost
+- **Severity:** Low — unmerged commits belong to the active issue-log run
 - **Affected version:** pdomain-ocr-trainer-spa master `6c2d012`
 - **Read when:** answering `intake:q-pdomain-unmerged-branches` for the trainer, or cleaning its worktrees.
 - **Search terms:** unmerged branches, git-cleanup, worktrees, dispatch branches, reap, module-boundaries worktree
@@ -27,14 +27,23 @@ Level: I2
 
 ## Summary
 
-`git_cleanup.py --base master status` on 2026-12-09 found five branches, all
-merged into master. No commit would be lost by deleting any of them. The
-trainer contributes zero branches to the 58 in `intake:q-pdomain-unmerged-branches`.
-The `.worktrees/` folder holds no unregistered folders.
+At the start of grooming, four branches had commits outside master
+`9601af2`. All four carry the same issue-log intake change or its merge
+commits. The split-domain branch had no commits outside master. Keep the
+unmerged branches until the integration decision and retain the historical
+intake snapshot below.
+
+### Intake snapshot
+
+`git_cleanup.py --base master status` on 2026-12-09 recorded no pre-existing
+unmerged trainer branches among the 58 in `intake:q-pdomain-unmerged-branches`.
+Its own intake branch still had a pending commit, as shown in the table.
+At that snapshot, `.worktrees/` held no unregistered folders.
 
 ## Impact
 
-- None for data. Three merged worktrees use disk until reaped.
+- Keep the issue-log changes available for integration. The three clean,
+  merged worktrees in the groom snapshot still use disk.
 
 ## Environment / versions
 
@@ -59,21 +68,35 @@ branch is not listed, so it was merged and reaped. The handoff
 `docs/handoff/2026-12-06-124755-trainer-close-up.md` reached master and was
 retired with three other handoffs in commit `67c0fb2`.
 
+### Groom snapshot before this commit
+
+| Unmerged branch | Commits outside master | Equivalent work | Recommendation |
+| --- | --- | --- | --- |
+| `run/r-20261209-2101-e3b6/issue-log` | `d339120` | Already in the current run integration via `713a1fa` and `9ed49ee` | Keep until the integration decision. No separate merge needed. |
+| `run/r-20261209-2222-ca2c/issue-log-land` | `713a1fa`, `d339120` | Already in the current run integration via `9ed49ee` | Keep until the integration decision. No separate merge needed. |
+| `run/r-20261209-2222-ca2c/integration` | `9ed49ee`, `713a1fa`, `d339120` | Holds the landed intake for the active run | Keep for the run’s integration decision. |
+| `run/r-20261209-2222-ca2c/groom` | `9ed49ee`, `713a1fa`, `d339120` before grooming | Started at the integration tip. This report is part of the grooming change. | Keep for the unit check and run integration. |
+
+The read-only cleanup status also found three merged, clean worktrees:
+`dispatch/d-20261210-0414-d456`, `run/r-20261209-2101-e3b6/integration` and
+`run/r-20261209-2222-ca2c/split-domain`. Recheck their use after the run
+before considering cleanup.
+
 ## Root-cause hypotheses
 
-1. The 2026-12-07 cleanup and this run's merges already integrated all trainer work.
+1. The earlier cleanup integrated the pre-run trainer work. This run has local intake and grooming commits still moving through integration.
 
 ## Defects to fix
 
-1. None. Reap the two dispatch worktrees once this run no longer needs them.
+1. Report the current branch recommendations to `intake:q-pdomain-unmerged-branches`.
 
 ## Next steps
 
-1. Owner or agent-ops runs `git_cleanup.py reap` after the run closes. This run did not reap.
+1. Keep the listed run branches for integration. Recheck ancestry and worktree use after the run.
 
 ## What is NOT broken (to scope the fix)
 
-- Master has every branch's work.
+- At the groom snapshot, the remaining non-run branches were already merged.
 
 ## Work graph
 

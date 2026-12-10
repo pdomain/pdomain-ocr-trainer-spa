@@ -107,9 +107,17 @@ claim that terminal toasts already fire.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-resolve-terminal-toast
+  kind: task
+  state: open
+  check: >-
+    Terminal events produce one toast if the hook is mounted, or the unused hook is removed if the owner chooses removal.
+  links:
+    part_of: trainer:bug-toast-hook-unmounted
     blocked_by:
       - target: trainer:q-toast-hook
-        release_check: The owner has chosen to mount or delete useNotificationStream.
+        release_check: >-
+          The owner has chosen to mount or delete useNotificationStream.
 ```
 
 ## Resolution

@@ -82,6 +82,17 @@ frontend/src: no caller of /api/sources
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-import-hub-dataset
+  kind: task
+  state: open
+  check: >-
+    A known Hub dataset revision becomes selectable from the intended training profile through the agreed import path.
+  links:
+    part_of: trainer:req-hf-dataset-import
+    blocked_by:
+      - target: trainer:q-dataset-sources-home
+        release_check: >-
+          The owner names the repo that imports Hub datasets and confirms how they reach a profile.
 ```
 
 ## Resolution

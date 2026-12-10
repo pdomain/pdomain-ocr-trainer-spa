@@ -128,9 +128,37 @@ train/eval as incomplete and blocked on upstream contracts.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-integrate-typeface-runner
+  kind: task
+  state: open
+  check: >-
+    The SPA constructs the approved typeface runner through its typed contract and can train a typeface-classification/v1 dataset.
+  links:
+    part_of: trainer:req-m12-typeface-classifier
     blocked_by:
       - target: trainer:q-classifier-package-scope
-        release_check: The owner has confirmed whether a typeface classifier is built and which package owns its runner contract.
+        release_check: >-
+          The owner confirms that a typeface classifier should be built and names the package that owns its runner contract.
+- id: trainer:task-prove-typeface-round-trip
+  kind: task
+  state: open
+  check: >-
+    An authorized typeface-classification/v1 run goes from ingest to training and eval, shows per-class results and meets the recorded publishing acceptance.
+  links:
+    part_of: trainer:req-m12-typeface-classifier
+    blocked_by:
+      - target: trainer:task-integrate-typeface-runner
+        release_check: >-
+          Production typeface training uses the approved runner contract.
+      - target: trainer:task-prove-production-eval
+        release_check: >-
+          The production eval worker can write results. Typeface scoring still needs the approved classifier contract.
+      - target: trainer:task-persist-typeface-apply
+        release_check: >-
+          Apply updates metadata.jsonl and the training reader sees the changed split after board reload.
+      - target: trainer:task-publish-upload
+        release_check: >-
+          A model can be published through the authorized path, or the owner explicitly revises M12 publish acceptance.
 ```
 
 ## Resolution

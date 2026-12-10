@@ -76,9 +76,17 @@ frontend/src/pages/NewRunPage.tsx                   no "device" anywhere
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-send-run-device
+  kind: task
+  state: open
+  check: >-
+    Submit a run with CPU and with each offered GPU. The request and worker use the agreed device mapping.
+  links:
+    part_of: trainer:req-run-form-device
     blocked_by:
       - target: trainer:q-run-form-device
-        release_check: The owner has recorded how a stored device string maps to CreateRunRequest.device, including CPU.
+        release_check: >-
+          The owner records how a stored device string maps to CreateRunRequest.device, including CPU.
 ```
 
 ## Resolution

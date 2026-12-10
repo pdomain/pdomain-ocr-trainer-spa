@@ -89,6 +89,17 @@ Read from source on 2026-12-09.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-publish-upload
+  kind: task
+  state: open
+  check: >-
+    After separate authorization for publication, the validated model or dataset request uploads to the selected Hub destination and reports the outcome.
+  links:
+    part_of: trainer:req-publish-upload
+    blocked_by:
+      - target: trainer:q-publish-in-scope
+        release_check: >-
+          The owner confirms Hub upload belongs in the first usable toolkit and assigns the trainer side of the work.
 ```
 
 ## Resolution

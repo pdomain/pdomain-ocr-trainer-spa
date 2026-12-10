@@ -38,7 +38,8 @@ inputs that the locked package already has.
 
 - A person cannot check any trained model from `/eval`. Every eval run fails.
 - An agent has no supported way to score a model through this app.
-- M13 slicing, M12 per-class results and the model comparison request all wait on this.
+- Production M13 slicing and the M12 round-trip wait for a working eval worker.
+  Trainer-side comparison would use its results if the owner chooses that path.
 
 ## Environment / versions
 
@@ -82,7 +83,8 @@ Read from source on 2026-12-09. Tests were not run.
 
 1. Map `EvalRequest` fields to the 0.4.2 eval configs.
 2. Prove one real recognition eval on a small model. That is a GPU or CPU
-   model run, so it waits for the owner's gate on trained-model use.
+   model run, so it waits for the model-use decision in the
+   [owner decisions record](2026-12-09-owner-decisions.md).
 
 ## What is NOT broken (to scope the fix)
 
@@ -97,6 +99,27 @@ Read from source on 2026-12-09. Tests were not run.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-check-walkthrough]
+- id: trainer:task-wire-eval-runner
+  kind: task
+  state: open
+  check: >-
+    A worker test constructs LocalEvalRunner for detection and recognition in place of the expected RuntimeError.
+  links:
+    part_of: trainer:bug-eval-worker-raises
+- id: trainer:task-prove-production-eval
+  kind: task
+  state: open
+  check: >-
+    A small authorized recognition eval writes a result file for the submitted run.
+  links:
+    part_of: trainer:bug-eval-worker-raises
+    blocked_by:
+      - target: trainer:task-wire-eval-runner
+        release_check: >-
+          The real runner construction test passes for detection and recognition.
+      - target: trainer:q-eval-model-use
+        release_check: >-
+          The owner authorizes the specific model and validation data for the production proof.
 ```
 
 ## Resolution

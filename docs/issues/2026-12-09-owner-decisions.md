@@ -19,7 +19,7 @@ Level: I1
 - **Request type:** Investigation
 - **Request state:** Proposed
 - **Workflow:** train
-- **Severity:** Medium — six open questions block or shape eight records
+- **Severity:** Medium — seven open questions block or shape trainer work
 - **Affected version:** pdomain-ocr-trainer-spa master `6c2d012`
 - **Read when:** asking "what needs the owner?" for the trainer, or before starting work on a record this file names.
 - **Search terms:** owner decision, human_decides, device mapping, toast hook, classifier package, dataset sources, check boundary, publish scope, rs-trainer, frontend charters
@@ -27,16 +27,17 @@ Level: I1
 
 ## Summary
 
-Six questions are open and only the owner can answer them. Three come from
-the intent map's "Needs owner decision" list; three come from this run's
-walkthrough. The three decisions in the Dec 2–6 rollout file `rs-trainer.md`
+Seven questions are open for the owner. The intent map supplied three, the
+walkthrough supplied three, and the production eval proof needs explicit
+model-use authorization under the rollout owner gate. The three decisions in the Dec 2–6 rollout file `rs-trainer.md`
 were answered and applied on 2026-12-09, so they are recorded below as
 answered, with their diagrams.
 
 ## Impact
 
-- `trainer:req-run-form-device` and `trainer:req-synth-source-datasets` are
-  blocked until their questions are answered. The others can proceed in part.
+- The [issue index](README.md#backlog-readiness) lists the affected tasks and
+  their release checks. Source review and offline checks can proceed where
+  their prerequisites are met and the work is authorized.
 
 ## Environment / versions
 
@@ -75,6 +76,12 @@ sources: docs/context/intent-map.md "Needs owner decision";
    first usable version? The parent request does not name it. Affects
    [publish](2026-12-09-publish-upload-missing.md) and [env flags](2026-12-09-env-flags-unread.md).
 
+7. **`trainer:q-eval-model-use`.** May the production eval proof use a
+   specific small trained model and validation dataset? The trained-model-use
+   gate is in `OWNER-DIGEST.md`. Affects the [production eval proof](2026-12-09-eval-worker-never-scores.md)
+   and the later [M12 round-trip](2026-07-21-gh-014-m12-typeface-classifier.md),
+   which needs separate approval for its own run and publication.
+
 ### Answered on 2026-12-09
 
 These were open in `OWNER-DIGEST.md`. Commit `671222c` records "Owner approved
@@ -101,11 +108,11 @@ These were open in `OWNER-DIGEST.md`. Commit `671222c` records "Owner approved
 
 ## Defects to fix
 
-1. Answer the six open questions, or say which can wait.
+1. Answer the seven open questions, or say which can wait.
 
 ## Next steps
 
-1. Owner reads the six open questions. Agents keep the answers in this file's work graph.
+1. Owner reads the seven open questions. Agents keep the answers in this file's work graph.
 
 ## What is NOT broken (to scope the fix)
 
@@ -156,7 +163,7 @@ These were open in `OWNER-DIGEST.md`. Commit `671222c` records "Owner approved
     prompt: Does the trainer compare a new model with the current one, or does pdomain-pgdp-measure own model comparison?
     route: human_decides
     status: open
-    affects: [trainer:req-eval-compare-models]
+    affects: [trainer:req-eval-compare-models, trainer:task-choose-model-comparison-path]
   links:
     originates_from: [intake:obs-pdomain-toolkit-goal]
 - id: trainer:q-publish-in-scope
@@ -165,9 +172,18 @@ These were open in `OWNER-DIGEST.md`. Commit `671222c` records "Owner approved
     prompt: Is Hugging Face dataset and model publish part of the toolkit's first usable version?
     route: human_decides
     status: open
-    affects: [trainer:req-publish-upload, trainer:bug-env-flags-unread]
+    affects: [trainer:req-publish-upload, trainer:bug-env-flags-unread, trainer:task-publish-upload, trainer:task-prove-typeface-round-trip]
   links:
     originates_from: [intake:obs-pdomain-toolkit-goal]
+- id: trainer:q-eval-model-use
+  kind: question
+  question:
+    prompt: May the production eval proof use the specific small trained model and validation dataset proposed for the run?
+    route: human_decides
+    status: open
+    affects: [trainer:task-prove-production-eval, trainer:task-prove-typeface-round-trip]
+  links:
+    originates_from: [trainer:obs-check-walkthrough]
 - id: trainer:q-frontend-charters
   kind: question
   question:

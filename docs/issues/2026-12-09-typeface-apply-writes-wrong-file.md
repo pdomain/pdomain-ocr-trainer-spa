@@ -89,6 +89,13 @@ Read from source on 2026-12-09. Tests were not run.
   links:
     part_of: intake:req-pdomain-ocr-toolkit
     originates_from: [trainer:obs-train-walkthrough]
+- id: trainer:task-persist-typeface-apply
+  kind: task
+  state: open
+  check: >-
+    Apply a typeface move, reload the board and read the training split. Both reflect the move in metadata.jsonl.
+  links:
+    part_of: trainer:bug-typeface-apply-labels-file
 ```
 
 ## Resolution
