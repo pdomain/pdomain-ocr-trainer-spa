@@ -12,6 +12,7 @@ dist/
 .ruff_cache/
 .mypy_cache/
 .coverage
+.coverage.*
 htmlcov/
 
 # venv / uv
