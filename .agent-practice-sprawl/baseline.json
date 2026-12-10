@@ -388,7 +388,16 @@
       "scripts::clusters": {
         "value": 0
       },
+      "tests.e2e::clusters": {
+        "value": 0
+      },
+      "tests.frontend.api::clusters": {
+        "value": 0
+      },
       "tests.frontend::clusters": {
+        "value": 0
+      },
+      "tests.packaging::clusters": {
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.adapters::clusters": {
@@ -413,6 +422,15 @@
         "value": 0
       },
       "tests.pdomain_ocr_trainer_spa.worker::clusters": {
+        "value": 0
+      },
+      "tests.pdomain_ocr_trainer_spa::clusters": {
+        "value": 0
+      },
+      "tests.scripts::clusters": {
+        "value": 0
+      },
+      "tests.slow::clusters": {
         "value": 0
       }
     },

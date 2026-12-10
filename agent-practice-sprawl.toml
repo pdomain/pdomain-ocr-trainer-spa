@@ -14,8 +14,8 @@ max_unpushed_commits = 30
 [[module]]
 name = "tests"
 paths = ["tests/**", "**/tests/**", "**/test_*.py", "**/*_test.py", "**/*.test.*", "**/*.spec.*"]
-budget_lines = 2405
-reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%. Owner to review."
+budget_lines = 81
+reason = "Lowered 2026-12-10 after splitting its files into per-package test modules: 70 test lines (conftest.py and package markers) plus 15%."
 
 [[module]]
 name = "tests.frontend"
@@ -24,6 +24,66 @@ tests = ["frontend/src/lib/**", "frontend/src/pages/**", "frontend/src/shell/**"
 budget_lines = 3549
 reason = "Set by agent-practice-sprawl init 2026-12-02: current size plus 15%, capped at 2000 lines. Owner to review."
 owns = "Tests the frontend module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.e2e"
+paths = []
+tests = ["tests/e2e/**"]
+budget_lines = 876
+reason = "Split from tests 2026-12-10: 761 test lines plus 15%."
+owns = "Tests the running trainer in a browser against the real server."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.frontend.api"
+paths = []
+tests = ["frontend/src/api/**"]
+budget_lines = 401
+reason = "Split from tests 2026-12-10: 348 test lines plus 15%."
+owns = "Tests the frontend.api module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.packaging"
+paths = []
+tests = ["tests/test_packaging.py", "tests/test_opencv_distribution.py"]
+budget_lines = 358
+reason = "Split from tests 2026-12-10: 311 test lines plus 15%."
+owns = "Tests wheel and sdist packaging and the installed OpenCV distribution."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.pdomain_ocr_trainer_spa"
+paths = []
+tests = ["tests/unit/test_settings.py", "tests/unit/test_version.py", "tests/unit/test_dynamic_port.py", "tests/unit/test_bootstrap_suite_app.py", "tests/unit/test_app_state.py", "tests/test_routes_root.py"]
+budget_lines = 390
+reason = "Split from tests 2026-12-10: 339 test lines plus 15%."
+owns = "Tests the pdomain_ocr_trainer_spa module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.scripts"
+paths = []
+tests = ["tests/test_git_master_sources.py", "tests/test_worktree_hook.py"]
+budget_lines = 197
+reason = "Split from tests 2026-12-10: 171 test lines plus 15%."
+owns = "Tests the scripts module."
+capabilities = []
+consumers = []
+
+[[module]]
+name = "tests.slow"
+paths = []
+tests = ["tests/slow/**", "tests/fixtures/**"]
+budget_lines = 271
+reason = "Split from tests 2026-12-10: 235 test lines plus 15%."
+owns = "Tests worker subprocess runs end to end with torch-free stub workers."
 capabilities = []
 consumers = []
 
@@ -70,9 +130,9 @@ consumers = []
 [[module]]
 name = "tests.pdomain_ocr_trainer_spa.domain"
 paths = []
-tests = ["tests/unit/domain/**"]
-budget_lines = 239
-reason = "Split 2026-12-09: 207 test lines plus 15%; the three parts share the old 1752-line budget."
+tests = ["tests/unit/domain/**", "tests/unit/test_publish_domain.py"]
+budget_lines = 310
+reason = "Split 2026-12-09: 207 test lines plus 15%; the three parts share the old 1752-line budget. Raised 2026-12-10 to 269 test lines plus 15% when test_publish_domain.py moved in from tests."
 owns = "Tests the pdomain_ocr_trainer_spa.domain module."
 capabilities = []
 consumers = []
