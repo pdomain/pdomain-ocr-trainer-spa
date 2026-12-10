@@ -89,8 +89,9 @@ Lead with the **smallest decisive evidence**, separate **observation** from
 
 ### Issue log of 2026-12-09
 
-The [December issue-log run](../plans/2026-12-07-issue-log-run.md) walked
-the train and check workflows and filed their gaps. Each record links the parent request `intake:req-pdomain-ocr-toolkit`.
+The December issue-log run walked the train and check workflows, recorded
+gaps in the agent interface, and filed the reports below. Each record links
+the parent request `intake:req-pdomain-ocr-toolkit`.
 Start with the [workflow review](2026-12-09-workflow-review.md) and the
 [owner decisions](2026-12-09-owner-decisions.md).
 
